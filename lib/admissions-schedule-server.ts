@@ -170,7 +170,7 @@ function sanitizeApplicants(
     throw new Error('Applicants must be an array.');
   }
   const cleaned: EligibleApplicantRecord[] = [];
-  for (const item of rawApplicants.slice(0, 200)) {
+  for (const item of rawApplicants.slice(0, 2000)) {
     if (!item || typeof item !== 'object') continue;
     const a = item as Partial<EligibleApplicantRecord>;
     const firstName = typeof a.firstName === 'string' ? a.firstName.trim().slice(0, 50) : '';
@@ -324,14 +324,54 @@ async function persistSupabaseSchedule(next: AdmissionsScheduleState): Promise<b
   return true;
 }
 
-export async function loadAdmissionsSchedule(): Promise<AdmissionsScheduleState> {
+export interface LoadAdmissionsScheduleOptions {
+  includeDrafts?: boolean;
+  searchQuery?: string;
+}
+
+export async function loadAdmissionsSchedule(
+  options: LoadAdmissionsScheduleOptions = {},
+): Promise<AdmissionsScheduleState> {
+  const includeDrafts = options.includeDrafts ?? true;
+  const searchQuery = options.searchQuery?.trim().toLowerCase() || '';
+
+  const applyVisibilityAndSearch = (state: AdmissionsScheduleState): AdmissionsScheduleState => {
+    let applicants = includeDrafts
+      ? state.applicants
+      : state.applicants.filter((a) => a.status === 'published');
+
+    if (searchQuery) {
+      applicants = applicants.filter(
+        (a) =>
+          a.fullName.toLowerCase().includes(searchQuery) ||
+          a.referenceNo.toLowerCase().includes(searchQuery) ||
+          a.program.toLowerCase().includes(searchQuery),
+      );
+    }
+
+    return {
+      banner: state.banner,
+      slots: state.slots,
+      applicants,
+    };
+  };
+
   const supabase = createAdminClient() ?? createPublicServerClient();
   if (supabase) {
     try {
+      let applicantsQuery = supabase
+        .from('admissions_applicants')
+        .select('*')
+        .order('full_name', { ascending: true });
+
+      if (!includeDrafts) {
+        applicantsQuery = applicantsQuery.eq('status', 'published');
+      }
+
       const [bannerRes, slotsRes, applicantsRes] = await Promise.all([
         supabase.from('admissions_banners').select('*').eq('id', 'default').maybeSingle(),
         supabase.from('admissions_slots').select('*').order('slot_date', { ascending: true }),
-        supabase.from('admissions_applicants').select('*').order('full_name', { ascending: true }),
+        applicantsQuery,
       ]);
 
       if (!bannerRes.error && !slotsRes.error && !applicantsRes.error) {
@@ -343,7 +383,7 @@ export async function loadAdmissionsSchedule(): Promise<AdmissionsScheduleState>
         if (!hasAnyData) {
           const defaults = cloneDefaults();
           await persistSupabaseSchedule(defaults).catch(() => false);
-          return defaults;
+          return applyVisibilityAndSearch(defaults);
         }
 
         const banner: EligibilityBannerConfig = bannerRes.data
@@ -398,14 +438,14 @@ export async function loadAdmissionsSchedule(): Promise<AdmissionsScheduleState>
           updatedAt: String(row.updated_label || ''),
         }));
 
-        return { banner, slots, applicants };
+        return applyVisibilityAndSearch({ banner, slots, applicants });
       }
     } catch {
       // Fall back to local store if tables are not yet created
     }
   }
 
-  return loadLocalSchedule();
+  return applyVisibilityAndSearch(loadLocalSchedule());
 }
 
 export async function saveAdmissionsSchedule(
@@ -434,6 +474,27 @@ export async function bookApplicantScheduleSlot(input: {
   applicantId: string;
   slotId: string;
 }): Promise<AdmissionsScheduleState> {
+  const admin = createAdminClient();
+  if (admin) {
+    const { error: rpcError } = await admin.rpc('book_applicant_schedule_slot', {
+      p_applicant_id: input.applicantId,
+      p_slot_id: input.slotId,
+    });
+
+    if (!rpcError) {
+      return loadAdmissionsSchedule({ includeDrafts: false });
+    }
+
+    const msg = rpcError.message || '';
+    const isMissingFunction =
+      msg.includes('Could not find the function') ||
+      (msg.includes('does not exist') && msg.includes('book_applicant_schedule_slot'));
+
+    if (!isMissingFunction) {
+      throw new Error(msg);
+    }
+  }
+
   const current = await loadAdmissionsSchedule();
   const slot = current.slots.find((s) => s.id === input.slotId);
   if (!slot) {
@@ -474,7 +535,6 @@ export async function bookApplicantScheduleSlot(input: {
     updatedAt: updatedLabel,
   };
 
-  const admin = createAdminClient();
   if (admin) {
     const { error } = await admin
       .from('admissions_applicants')

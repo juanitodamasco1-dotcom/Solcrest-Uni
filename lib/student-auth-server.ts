@@ -868,3 +868,169 @@ export async function addContactStudentTicket(
   persistStore(store);
   return ticket;
 }
+
+export interface SyncOAuthStudentInput {
+  uid: string;
+  email: string;
+  photoURL?: string | null;
+  profileInput?: {
+    firstName: string;
+    middleName?: string;
+    lastName: string;
+    suffix?: string;
+    phoneNumber?: string;
+    studentType: StudentType;
+    campus: SunnCampusName;
+    collegeCode: SunnCollegeCode;
+    program: string;
+    yearLevel: SunnYearLevel;
+    studentIdNumber?: string;
+  };
+}
+
+export async function syncOAuthStudentAccount(input: SyncOAuthStudentInput): Promise<{
+  token: string;
+  profile: StudentAccountProfile;
+  enrollment: StoredEnrollmentRecord | null;
+  tickets: RegistrarTicket[];
+} | null> {
+  const admin = createAdminClient();
+  if (!admin) return null;
+
+  const normalizedEmail = input.email ? normalizeEmail(input.email) : '';
+  let existingRow: Record<string, unknown> | null = null;
+
+  const byUid = await admin
+    .from('student_accounts')
+    .select('*')
+    .eq('uid', input.uid)
+    .maybeSingle();
+  if (byUid.data) {
+    existingRow = byUid.data as Record<string, unknown>;
+  } else if (normalizedEmail) {
+    const byEmail = await admin
+      .from('student_accounts')
+      .select('*')
+      .eq('normalized_email', normalizedEmail)
+      .maybeSingle();
+    if (byEmail.data) {
+      existingRow = byEmail.data as Record<string, unknown>;
+    }
+  }
+
+  if (!existingRow && !input.profileInput) {
+    return null;
+  }
+
+  let accountUid = existingRow ? String(existingRow.uid) : input.uid;
+
+  if (!existingRow && input.profileInput) {
+    const p = input.profileInput;
+    const firstName = p.firstName.trim().slice(0, 50) || 'Student';
+    const middleName = (p.middleName || '').trim().slice(0, 50);
+    const lastName = p.lastName.trim().slice(0, 50) || 'User';
+    const suffix = (p.suffix || '').trim().slice(0, 16);
+    const fullName = composeFullName({ firstName, middleName, lastName, suffix }).slice(0, 100);
+    const rawPhone = (p.phoneNumber || '').trim();
+    const normalizedPhone = rawPhone && isValidPhone(rawPhone) ? normalizePhone(rawPhone) : '';
+    const studentType: StudentType = p.studentType === 'continuing' ? 'continuing' : 'freshman';
+    const campus: SunnCampusName = ALLOWED_CAMPUSES.has(p.campus)
+      ? p.campus
+      : 'Solcrest Main Campus';
+    const collegeCode: SunnCollegeCode = ALLOWED_COLLEGES.has(p.collegeCode)
+      ? p.collegeCode
+      : 'CICTE';
+    const yearLevel: SunnYearLevel = ALLOWED_YEAR_LEVELS.has(p.yearLevel)
+      ? p.yearLevel
+      : '1st Year';
+    const program = (p.program || '').trim().slice(0, 120) || 'BS in Information Systems';
+    const studentIdNumber =
+      p.studentIdNumber?.trim() || generateCandidateStudentId(studentType);
+
+    const { data: inserted, error: insertErr } = await admin
+      .from('student_accounts')
+      .insert({
+        uid: accountUid,
+        student_id_number: studentIdNumber,
+        first_name: firstName,
+        middle_name: middleName,
+        last_name: lastName,
+        suffix,
+        full_name: fullName,
+        email: normalizedEmail,
+        normalized_email: normalizedEmail,
+        phone_number: normalizedPhone,
+        normalized_phone: normalizedPhone,
+        student_type: studentType,
+        campus,
+        college_code: collegeCode,
+        program,
+        year_level: yearLevel,
+        password_salt: crypto.randomBytes(16).toString('hex'),
+        password_hash: crypto.randomBytes(32).toString('hex'),
+      })
+      .select('*')
+      .single();
+
+    if (insertErr) {
+      throw new Error(`Unable to sync Google account to Supabase: ${insertErr.message}`);
+    }
+    existingRow = inserted as Record<string, unknown>;
+    accountUid = String(existingRow.uid);
+
+    await admin.from('student_enrollments').upsert(
+      {
+        student_uid: accountUid,
+        term_id: '2026-1',
+        student_type: studentType,
+        current_step: 1,
+        max_reached_step: 1,
+        enlisted_course_codes: [],
+        selected_scholarships: ['unifast'],
+        payment_plan: 'full',
+        or_verified: false,
+        or_reference: '',
+        payment_method: '',
+        orientation_rsvp: false,
+        kit_claim_scheduled: false,
+        pickup_slot: 'Aug 18, 2026 • 1:00 PM – 4:00 PM',
+      },
+      { onConflict: 'student_uid,term_id' },
+    );
+  }
+
+  if (!existingRow) return null;
+
+  const mapped = mapSupabaseAccountRow(existingRow);
+  const profile: StudentAccountProfile = {
+    ...toPublicProfile(mapped),
+    photoURL: input.photoURL ?? null,
+    authProvider: 'google',
+  };
+
+  const [enrollRes, ticketsRes] = await Promise.all([
+    admin
+      .from('student_enrollments')
+      .select('*')
+      .eq('student_uid', accountUid)
+      .eq('term_id', '2026-1')
+      .maybeSingle(),
+    admin
+      .from('registrar_tickets')
+      .select('*')
+      .eq('student_uid', accountUid)
+      .order('created_at', { ascending: false })
+      .limit(20),
+  ]);
+
+  return {
+    token: signSessionToken(accountUid),
+    profile,
+    enrollment: enrollRes.data
+      ? mapSupabaseEnrollmentRow(enrollRes.data as Record<string, unknown>)
+      : null,
+    tickets: (ticketsRes.data || []).map((t) =>
+      mapSupabaseTicketRow(t as Record<string, unknown>),
+    ),
+  };
+}

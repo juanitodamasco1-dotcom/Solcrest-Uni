@@ -1,7 +1,14 @@
 import { NextResponse } from 'next/server';
+import { checkRateLimit, getClientIp, rateLimitErrorResponse } from '@/lib/rate-limit';
 import { loginContactStudent } from '@/lib/student-auth-server';
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const limit = checkRateLimit(`student-login:${ip}`, 15, 15 * 60 * 1000);
+  if (!limit.allowed) {
+    return rateLimitErrorResponse(limit.retryAfterSeconds);
+  }
+
   try {
     const body = (await request.json()) as {
       contact?: unknown;

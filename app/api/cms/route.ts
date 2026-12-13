@@ -1,4 +1,8 @@
 import { NextResponse } from 'next/server';
+import {
+  getAdminSessionFromRequest,
+  recordAdminAuditLog,
+} from '@/lib/admin-auth-server';
 import { DEFAULT_LANDING_CMS } from '@/lib/portal-data';
 import { LandingCmsConfig } from '@/lib/portal-types';
 import { createAdminClient, createPublicServerClient } from '@/lib/supabase/admin';
@@ -28,6 +32,14 @@ export async function GET() {
 }
 
 export async function PUT(request: Request) {
+  const adminSession = getAdminSessionFromRequest(request);
+  if (!adminSession) {
+    return NextResponse.json(
+      { error: 'Admin authentication required to publish CMS changes.' },
+      { status: 401 },
+    );
+  }
+
   try {
     const body = (await request.json()) as Partial<LandingCmsConfig>;
     const merged: LandingCmsConfig = { ...DEFAULT_LANDING_CMS, ...body };
@@ -45,6 +57,13 @@ export async function PUT(request: Request) {
         return NextResponse.json({ error: error.message }, { status: 500 });
       }
     }
+
+    await recordAdminAuditLog({
+      actorEmail: adminSession.email,
+      action: 'cms_published',
+      targetType: 'portal_cms_settings',
+      targetId: 'landing',
+    });
 
     return NextResponse.json(merged, { status: 200 });
   } catch (err) {

@@ -305,6 +305,41 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    void fetch('/api/admin-auth/me', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { authenticated?: boolean; email?: string } | null) => {
+        if (!active || !data) return;
+        const next: AdminAuthState = {
+          authenticated: Boolean(data.authenticated),
+          email: data.email || 'registrar.admin@solcrest.edu.ph',
+        };
+        setAdminAuth(next);
+        try {
+          window.localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(next));
+        } catch {
+          // Ignore storage write errors
+        }
+        if (next.authenticated) {
+          void fetch('/api/admissions-schedule', { cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((sched: AdmissionsScheduleState | null) => {
+              if (active && sched && sched.banner && Array.isArray(sched.slots)) {
+                setAdmissionsSchedule(sched);
+              }
+            })
+            .catch(() => {});
+        }
+      })
+      .catch(() => {
+        // Keep cached admin auth state on transient offline errors
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
     void fetch('/api/cms', { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: LandingCmsConfig | null) => {
@@ -465,6 +500,42 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
       }
 
       setProfileLoading(false);
+
+      void user
+        .getIdToken()
+        .then((idToken) =>
+          fetch('/api/student-auth/google-sync', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              idToken,
+              profileInput: {
+                firstName: profile.firstName,
+                middleName: profile.middleName,
+                lastName: profile.lastName,
+                suffix: profile.suffix,
+                phoneNumber: profile.phoneNumber,
+                studentType: profile.studentType,
+                campus: profile.campus,
+                collegeCode: profile.collegeCode,
+                program: profile.program,
+                yearLevel: profile.yearLevel,
+                studentIdNumber: profile.studentIdNumber,
+              },
+            }),
+          }),
+        )
+        .then((res) => (res.ok ? res.json() : null))
+        .then((synced: { synced?: boolean; token?: string } | null) => {
+          if (synced?.synced && synced.token) {
+            contactTokenRef.current = synced.token;
+            setContactToken(synced.token);
+          }
+        })
+        .catch(() => {
+          // Non-blocking Supabase mirror
+        });
+
       return profile;
     } catch (error) {
       setProfileLoading(false);
@@ -529,69 +600,76 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
       pickupSlot: (portal.checklist.pickupSlot || '').slice(0, 80),
     };
 
-    if (studentProfile.authProvider === 'contact' && contactToken) {
+    const timers: number[] = [];
+
+    if (contactToken) {
       const tokenSnapshot = contactToken;
-      const timer = window.setTimeout(() => {
-        void fetch('/api/student-auth/me', {
-          method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${tokenSnapshot}`,
-          },
-          body: JSON.stringify({
-            termId: portal.academicTerm,
-            ...commonFields,
-          }),
-        }).catch((err) => {
-          console.error('Contact session sync error:', err);
-        });
-      }, 1200);
-      return () => window.clearTimeout(timer);
+      timers.push(
+        window.setTimeout(() => {
+          void fetch('/api/student-auth/me', {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${tokenSnapshot}`,
+            },
+            body: JSON.stringify({
+              termId: portal.academicTerm,
+              ...commonFields,
+            }),
+          }).catch((err) => {
+            console.error('Supabase session sync error:', err);
+          });
+        }, 1200),
+      );
     }
 
-    if (!authReady || !firebaseUser) return;
+    if (authReady && firebaseUser) {
+      const uid = firebaseUser.uid;
+      const termId = portal.academicTerm;
+      const key = `${uid}:${termId}`;
+      timers.push(
+        window.setTimeout(() => {
+          const enrollRef = doc(db, 'students', uid, 'enrollments', termId);
+          const enrollPath = `students/${uid}/enrollments/${termId}`;
+          const payload = {
+            ...commonFields,
+            updatedAt: serverTimestamp(),
+          };
 
-    const uid = firebaseUser.uid;
-    const termId = portal.academicTerm;
-    const key = `${uid}:${termId}`;
-    const timer = window.setTimeout(() => {
-      const enrollRef = doc(db, 'students', uid, 'enrollments', termId);
-      const enrollPath = `students/${uid}/enrollments/${termId}`;
-      const payload = {
-        ...commonFields,
-        updatedAt: serverTimestamp(),
-      };
-
-      const runSync = async () => {
-        try {
-          if (enrollmentDocExistsRef.current[key]) {
-            await updateDoc(enrollRef, payload);
-          } else {
-            const snap = await getDoc(enrollRef);
-            if (snap.exists()) {
-              enrollmentDocExistsRef.current[key] = true;
-              await updateDoc(enrollRef, payload);
-            } else {
-              await setDoc(enrollRef, {
-                uid,
-                termId,
-                ...payload,
-                createdAt: serverTimestamp(),
-              });
-              enrollmentDocExistsRef.current[key] = true;
+          const runSync = async () => {
+            try {
+              if (enrollmentDocExistsRef.current[key]) {
+                await updateDoc(enrollRef, payload);
+              } else {
+                const snap = await getDoc(enrollRef);
+                if (snap.exists()) {
+                  enrollmentDocExistsRef.current[key] = true;
+                  await updateDoc(enrollRef, payload);
+                } else {
+                  await setDoc(enrollRef, {
+                    uid,
+                    termId,
+                    ...payload,
+                    createdAt: serverTimestamp(),
+                  });
+                  enrollmentDocExistsRef.current[key] = true;
+                }
+              }
+            } catch (error) {
+              handleFirestoreError(error, OperationType.WRITE, enrollPath);
             }
-          }
-        } catch (error) {
-          handleFirestoreError(error, OperationType.WRITE, enrollPath);
-        }
-      };
+          };
 
-      void runSync().catch((err) => {
-        console.error('Enrollment cloud sync error:', err);
-      });
-    }, 1200);
+          void runSync().catch((err) => {
+            console.error('Enrollment cloud sync error:', err);
+          });
+        }, 1200),
+      );
+    }
 
-    return () => window.clearTimeout(timer);
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+    };
   }, [authReady, firebaseUser, contactToken, studentProfile, portal]);
 
   useEffect(() => {
@@ -834,6 +912,42 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
         academicTerm: termId,
         currentStep: 1,
       }));
+
+      void user
+        .getIdToken()
+        .then((idToken) =>
+          fetch('/api/student-auth/google-sync', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              idToken,
+              profileInput: {
+                firstName: clean.firstName,
+                middleName: clean.middleName,
+                lastName: clean.lastName,
+                suffix: clean.suffix,
+                phoneNumber: clean.phoneNumber || '',
+                studentType: clean.studentType,
+                campus: clean.campus,
+                collegeCode: clean.collegeCode,
+                program: clean.program,
+                yearLevel: clean.yearLevel,
+                studentIdNumber: generatedId,
+              },
+            }),
+          }),
+        )
+        .then((res) => (res.ok ? res.json() : null))
+        .then((synced: { synced?: boolean; token?: string } | null) => {
+          if (synced?.synced && synced.token) {
+            contactTokenRef.current = synced.token;
+            setContactToken(synced.token);
+          }
+        })
+        .catch(() => {
+          // Non-blocking Supabase mirror
+        });
+
       showToast(`Welcome to Solcrest Public State University, ${clean.fullName}! Your Student ID is ready.`);
       return createdProfile;
     },
@@ -851,21 +965,31 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     showToast('Signed out of your SPSU student account.');
   }, [showToast]);
 
-  const publishLandingCms = useCallback((next: LandingCmsConfig) => {
-    setLandingCms(next);
-    try {
-      window.localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // Ignore storage write errors
-    }
-    void fetch('/api/cms', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(next),
-    }).catch(() => {
-      // Ignore network errors; local cache preserved
-    });
-  }, []);
+  const publishLandingCms = useCallback(
+    (next: LandingCmsConfig) => {
+      setLandingCms(next);
+      try {
+        window.localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage write errors
+      }
+      void fetch('/api/cms', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(next),
+      })
+        .then(async (res) => {
+          if (!res.ok) {
+            const err = (await res.json().catch(() => ({}))) as { error?: string };
+            showToast(err.error || 'Unable to publish CMS changes to server.');
+          }
+        })
+        .catch(() => {
+          // Ignore network errors; local cache preserved
+        });
+    },
+    [showToast],
+  );
 
   const resetLandingCms = useCallback(() => {
     setLandingCms(DEFAULT_LANDING_CMS);
@@ -878,11 +1002,18 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(DEFAULT_LANDING_CMS),
-    }).catch(() => {
-      // Ignore
-    });
+    })
+      .then(async (res) => {
+        if (!res.ok) {
+          const err = (await res.json().catch(() => ({}))) as { error?: string };
+          showToast(err.error || 'Unable to reset CMS settings on server.');
+        }
+      })
+      .catch(() => {
+        // Ignore
+      });
     return DEFAULT_LANDING_CMS;
-  }, []);
+  }, [showToast]);
 
   const saveAdmissionsScheduleState = useCallback(
     async (
@@ -1142,6 +1273,14 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore
     }
+    void fetch('/api/admissions-schedule', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: AdmissionsScheduleState | null) => {
+        if (data && data.banner && Array.isArray(data.slots)) {
+          setAdmissionsSchedule(data);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const signOutAdmin = useCallback(() => {
@@ -1152,6 +1291,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore
     }
+    void fetch('/api/admin-auth/logout', { method: 'POST' }).catch(() => {});
   }, []);
 
   const submitTicket = useCallback(
@@ -1189,6 +1329,23 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
         return next;
       });
 
+      if (contactTokenRef.current) {
+        void fetch('/api/student-auth/tickets', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${contactTokenRef.current}`,
+          },
+          body: JSON.stringify({
+            subject: cleanSubject,
+            category: cleanCategory,
+            message: cleanMessage,
+          }),
+        }).catch((err) => {
+          console.error('Failed to sync registrar ticket:', err);
+        });
+      }
+
       const currentUser = auth.currentUser;
       if (currentUser && currentUser.email) {
         const ticketPath = `registrarTickets/${ticketId}`;
@@ -1203,21 +1360,6 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
           createdAt: serverTimestamp(),
         }).catch((err) => {
           handleFirestoreError(err, OperationType.CREATE, ticketPath);
-        });
-      } else if (contactTokenRef.current) {
-        void fetch('/api/student-auth/tickets', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${contactTokenRef.current}`,
-          },
-          body: JSON.stringify({
-            subject: cleanSubject,
-            category: cleanCategory,
-            message: cleanMessage,
-          }),
-        }).catch((err) => {
-          console.error('Failed to sync registrar ticket:', err);
         });
       }
 

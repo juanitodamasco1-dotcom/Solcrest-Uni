@@ -31,6 +31,8 @@ export default function AdminSignInPage() {
   const [resetEmail, setResetEmail] = useState('registrar.admin@solcrest.edu.ph');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  const [busy, setBusy] = useState(false);
+
   useLockBodyScroll(forgotOpen);
 
   useEffect(() => {
@@ -42,27 +44,51 @@ export default function AdminSignInPage() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [forgotOpen]);
 
-  const completeLogin = (loginEmail: string) => {
-    signInAdmin(loginEmail);
-    setSubmitted(true);
-    window.setTimeout(() => {
-      router.push('/admin/editor');
-    }, 550);
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
     if (!email.trim().includes('@') || password.trim().length < 4) {
       setErrorMsg('Please enter a valid institutional email and password.');
       return;
     }
-    completeLogin(email.trim());
+
+    setBusy(true);
+    try {
+      const res = await fetch('/api/admin-auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email.trim(),
+          password,
+          keepSignedIn,
+        }),
+      });
+      const data = (await res.json()) as {
+        authenticated?: boolean;
+        email?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.authenticated) {
+        setErrorMsg(data.error || 'Invalid institutional email or staff password.');
+        setBusy(false);
+        return;
+      }
+
+      signInAdmin(data.email || email.trim());
+      setSubmitted(true);
+      window.setTimeout(() => {
+        router.push('/admin/editor');
+      }, 450);
+    } catch {
+      setErrorMsg('Network error while verifying staff credentials.');
+      setBusy(false);
+    }
   };
 
   const handleSso = () => {
-    setErrorMsg(null);
-    completeLogin(email.trim() || 'registrar.admin@solcrest.edu.ph');
+    setErrorMsg(
+      'External campus SSO is not enabled in this deployment. Please sign in with your staff email and password above.',
+    );
   };
 
   const handleResetSubmit = (e: React.FormEvent) => {
@@ -195,9 +221,10 @@ export default function AdminSignInPage() {
 
             <button
               type="submit"
-              className="btn-spsu-sheen w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-[14px] font-semibold mt-1 cursor-pointer"
+              disabled={busy}
+              className="btn-spsu-sheen w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-60 font-label text-[14px] font-semibold mt-1 cursor-pointer"
             >
-              <span>Sign In to Admin Portal</span>
+              <span>{busy ? 'Verifying Credentials...' : 'Sign In to Admin Portal'}</span>
               <ArrowRight className="w-4 h-4 btn-arrow-right" aria-hidden="true" />
             </button>
           </form>
