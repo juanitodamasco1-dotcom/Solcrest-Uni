@@ -305,6 +305,28 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    void fetch('/api/cms', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: LandingCmsConfig | null) => {
+        if (!active || !data) return;
+        const merged = { ...DEFAULT_LANDING_CMS, ...data };
+        setLandingCms(merged);
+        try {
+          window.localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(merged));
+        } catch {
+          // Ignore storage write errors
+        }
+      })
+      .catch(() => {
+        // Keep cached or default CMS
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
     void fetch('/api/admissions-schedule', { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: AdmissionsScheduleState | null) => {
@@ -836,6 +858,13 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore storage write errors
     }
+    void fetch('/api/cms', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(next),
+    }).catch(() => {
+      // Ignore network errors; local cache preserved
+    });
   }, []);
 
   const resetLandingCms = useCallback(() => {
@@ -845,6 +874,13 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore
     }
+    void fetch('/api/cms', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(DEFAULT_LANDING_CMS),
+    }).catch(() => {
+      // Ignore
+    });
     return DEFAULT_LANDING_CMS;
   }, []);
 

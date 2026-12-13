@@ -14,7 +14,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const data = getStudentSessionData(uid);
+  const data = await getStudentSessionData(uid);
   if (!data) {
     return NextResponse.json({ error: 'Account not found' }, { status: 404 });
   }
@@ -31,7 +31,7 @@ export async function PATCH(request: Request) {
 
   try {
     const body = (await request.json()) as Partial<StoredEnrollmentRecord>;
-    const updated = saveContactStudentEnrollment(uid, body);
+    const updated = await saveContactStudentEnrollment(uid, body);
     if (!updated) {
       return NextResponse.json({ error: 'Account not found' }, { status: 404 });
     }

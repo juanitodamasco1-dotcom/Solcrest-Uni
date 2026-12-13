@@ -18,7 +18,7 @@ export async function POST(request: Request) {
       category?: unknown;
       message?: unknown;
     };
-    const ticket = addContactStudentTicket(
+    const ticket = await addContactStudentTicket(
       uid,
       typeof body.subject === 'string' ? body.subject : '',
       typeof body.category === 'string' ? body.category : 'Registrar Inquiry',

@@ -10,6 +10,7 @@ import {
   SunnCampusName,
   SunnCollegeCode,
 } from '@/lib/portal-types';
+import { createAdminClient, createPublicServerClient } from '@/lib/supabase/admin';
 
 const ALLOWED_CAMPUSES = new Set<SunnCampusName>([
   'Solcrest Main Campus',
@@ -42,7 +43,7 @@ function cloneDefaults(): AdmissionsScheduleState {
   return JSON.parse(JSON.stringify(DEFAULT_ADMISSIONS_SCHEDULE)) as AdmissionsScheduleState;
 }
 
-export function loadAdmissionsSchedule(): AdmissionsScheduleState {
+function loadLocalSchedule(): AdmissionsScheduleState {
   if (globalForSchedule.__spsuAdmissionsSchedule) {
     return globalForSchedule.__spsuAdmissionsSchedule;
   }
@@ -67,7 +68,7 @@ export function loadAdmissionsSchedule(): AdmissionsScheduleState {
   return initial;
 }
 
-function persistSchedule(next: AdmissionsScheduleState): void {
+function persistLocalSchedule(next: AdmissionsScheduleState): void {
   globalForSchedule.__spsuAdmissionsSchedule = next;
   try {
     fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
@@ -234,31 +235,206 @@ function sanitizeApplicants(
   return cleaned;
 }
 
-export function saveAdmissionsSchedule(
-  payload: Partial<AdmissionsScheduleState>,
-): AdmissionsScheduleState {
-  const slots = sanitizeSlots(payload.slots ?? loadAdmissionsSchedule().slots);
-  const validSlotIds = new Set(slots.map((s) => s.id));
-  const applicants = sanitizeApplicants(
-    payload.applicants ?? loadAdmissionsSchedule().applicants,
-    validSlotIds,
+async function persistSupabaseSchedule(next: AdmissionsScheduleState): Promise<boolean> {
+  const admin = createAdminClient();
+  if (!admin) return false;
+
+  const { error: bannerErr } = await admin.from('admissions_banners').upsert(
+    {
+      id: 'default',
+      published: next.banner.published,
+      headline: next.banner.headline,
+      summary: next.banner.summary,
+      published_at_label: next.banner.publishedAt,
+      highlight_category: next.banner.highlightCategory,
+    },
+    { onConflict: 'id' },
   );
-  const banner = sanitizeBanner(payload.banner ?? loadAdmissionsSchedule().banner);
+  if (bannerErr) {
+    throw new Error(`Failed to save admissions banner: ${bannerErr.message}`);
+  }
+
+  const slotRows = next.slots.map((s) => ({
+    id: s.id,
+    slot_type: s.type,
+    slot_date: s.date,
+    time_slot: s.timeSlot,
+    campus: s.campus,
+    venue: s.venue,
+    college_code: s.collegeCode,
+    capacity: s.capacity,
+    notes: s.notes,
+  }));
+
+  if (slotRows.length > 0) {
+    const { error: slotsErr } = await admin
+      .from('admissions_slots')
+      .upsert(slotRows, { onConflict: 'id' });
+    if (slotsErr) {
+      throw new Error(`Failed to save admissions slots: ${slotsErr.message}`);
+    }
+  }
+
+  const { data: existingSlots } = await admin.from('admissions_slots').select('id');
+  const keepSlotIds = new Set(slotRows.map((s) => s.id));
+  const staleSlotIds = (existingSlots || [])
+    .map((r) => String(r.id))
+    .filter((id) => !keepSlotIds.has(id));
+  if (staleSlotIds.length > 0) {
+    await admin.from('admissions_slots').delete().in('id', staleSlotIds);
+  }
+
+  const applicantRows = next.applicants.map((a) => ({
+    id: a.id,
+    first_name: a.firstName,
+    middle_name: a.middleName,
+    last_name: a.lastName,
+    suffix: a.suffix,
+    full_name: a.fullName,
+    reference_no: a.referenceNo,
+    campus: a.campus,
+    college_code: a.collegeCode,
+    program: a.program,
+    eligibility: a.eligibility,
+    assigned_exam_slot_id: a.assignedExamSlotId,
+    assigned_interview_slot_id: a.assignedInterviewSlotId,
+    status: a.status,
+    remarks: a.remarks,
+    updated_label: a.updatedAt,
+  }));
+
+  if (applicantRows.length > 0) {
+    const { error: appErr } = await admin
+      .from('admissions_applicants')
+      .upsert(applicantRows, { onConflict: 'id' });
+    if (appErr) {
+      throw new Error(`Failed to save admissions applicants: ${appErr.message}`);
+    }
+  }
+
+  const { data: existingApplicants } = await admin.from('admissions_applicants').select('id');
+  const keepAppIds = new Set(applicantRows.map((a) => a.id));
+  const staleAppIds = (existingApplicants || [])
+    .map((r) => String(r.id))
+    .filter((id) => !keepAppIds.has(id));
+  if (staleAppIds.length > 0) {
+    await admin.from('admissions_applicants').delete().in('id', staleAppIds);
+  }
+
+  return true;
+}
+
+export async function loadAdmissionsSchedule(): Promise<AdmissionsScheduleState> {
+  const supabase = createAdminClient() ?? createPublicServerClient();
+  if (supabase) {
+    try {
+      const [bannerRes, slotsRes, applicantsRes] = await Promise.all([
+        supabase.from('admissions_banners').select('*').eq('id', 'default').maybeSingle(),
+        supabase.from('admissions_slots').select('*').order('slot_date', { ascending: true }),
+        supabase.from('admissions_applicants').select('*').order('full_name', { ascending: true }),
+      ]);
+
+      if (!bannerRes.error && !slotsRes.error && !applicantsRes.error) {
+        const hasAnyData =
+          Boolean(bannerRes.data) ||
+          (slotsRes.data && slotsRes.data.length > 0) ||
+          (applicantsRes.data && applicantsRes.data.length > 0);
+
+        if (!hasAnyData) {
+          const defaults = cloneDefaults();
+          await persistSupabaseSchedule(defaults).catch(() => false);
+          return defaults;
+        }
+
+        const banner: EligibilityBannerConfig = bannerRes.data
+          ? {
+              published: Boolean(bannerRes.data.published),
+              headline: String(bannerRes.data.headline),
+              summary: String(bannerRes.data.summary),
+              publishedAt: String(bannerRes.data.published_at_label || ''),
+              highlightCategory:
+                bannerRes.data.highlight_category === 'exam' ||
+                bannerRes.data.highlight_category === 'interview'
+                  ? bannerRes.data.highlight_category
+                  : 'all',
+            }
+          : cloneDefaults().banner;
+
+        const slots: AdmissionsScheduleSlot[] = (slotsRes.data || []).map((row) => ({
+          id: String(row.id),
+          type: row.slot_type === 'interview' ? 'interview' : 'exam',
+          date: String(row.slot_date),
+          timeSlot: String(row.time_slot),
+          campus: row.campus as SunnCampusName,
+          venue: String(row.venue),
+          collegeCode: row.college_code as SunnCollegeCode | 'ALL',
+          capacity: Number(row.capacity),
+          notes: String(row.notes || ''),
+        }));
+
+        const applicants: EligibleApplicantRecord[] = (applicantsRes.data || []).map((row) => ({
+          id: String(row.id),
+          firstName: String(row.first_name),
+          middleName: String(row.middle_name || ''),
+          lastName: String(row.last_name),
+          suffix: String(row.suffix || ''),
+          fullName: String(row.full_name),
+          referenceNo: String(row.reference_no),
+          campus: row.campus as SunnCampusName,
+          collegeCode: row.college_code as SunnCollegeCode,
+          program: String(row.program),
+          eligibility:
+            row.eligibility === 'exam' || row.eligibility === 'interview'
+              ? row.eligibility
+              : 'both',
+          assignedExamSlotId: row.assigned_exam_slot_id
+            ? String(row.assigned_exam_slot_id)
+            : null,
+          assignedInterviewSlotId: row.assigned_interview_slot_id
+            ? String(row.assigned_interview_slot_id)
+            : null,
+          status: row.status === 'draft' ? 'draft' : 'published',
+          remarks: String(row.remarks || ''),
+          updatedAt: String(row.updated_label || ''),
+        }));
+
+        return { banner, slots, applicants };
+      }
+    } catch {
+      // Fall back to local store if tables are not yet created
+    }
+  }
+
+  return loadLocalSchedule();
+}
+
+export async function saveAdmissionsSchedule(
+  payload: Partial<AdmissionsScheduleState>,
+): Promise<AdmissionsScheduleState> {
+  const current = await loadAdmissionsSchedule();
+  const slots = sanitizeSlots(payload.slots ?? current.slots);
+  const validSlotIds = new Set(slots.map((s) => s.id));
+  const applicants = sanitizeApplicants(payload.applicants ?? current.applicants, validSlotIds);
+  const banner = sanitizeBanner(payload.banner ?? current.banner);
 
   const next: AdmissionsScheduleState = {
     banner,
     slots,
     applicants,
   };
-  persistSchedule(next);
+
+  const savedRemote = await persistSupabaseSchedule(next);
+  if (!savedRemote) {
+    persistLocalSchedule(next);
+  }
   return next;
 }
 
-export function bookApplicantScheduleSlot(input: {
+export async function bookApplicantScheduleSlot(input: {
   applicantId: string;
   slotId: string;
-}): AdmissionsScheduleState {
-  const current = loadAdmissionsSchedule();
+}): Promise<AdmissionsScheduleState> {
+  const current = await loadAdmissionsSchedule();
   const slot = current.slots.find((s) => s.id === input.slotId);
   if (!slot) {
     throw new Error('Selected schedule slot does not exist.');
@@ -285,16 +461,38 @@ export function bookApplicantScheduleSlot(input: {
     throw new Error('This schedule slot is already at full capacity. Please choose another date.');
   }
 
+  const updatedLabel = new Date().toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+
   const updatedApplicant: EligibleApplicantRecord = {
     ...target,
     assignedExamSlotId: slot.type === 'exam' ? slot.id : target.assignedExamSlotId,
     assignedInterviewSlotId: slot.type === 'interview' ? slot.id : target.assignedInterviewSlotId,
-    updatedAt: new Date().toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-    }),
+    updatedAt: updatedLabel,
   };
+
+  const admin = createAdminClient();
+  if (admin) {
+    const { error } = await admin
+      .from('admissions_applicants')
+      .update({
+        assigned_exam_slot_id: updatedApplicant.assignedExamSlotId,
+        assigned_interview_slot_id: updatedApplicant.assignedInterviewSlotId,
+        updated_label: updatedLabel,
+      })
+      .eq('id', target.id);
+    if (!error) {
+      return {
+        ...current,
+        applicants: current.applicants.map((a, idx) =>
+          idx === applicantIdx ? updatedApplicant : a,
+        ),
+      };
+    }
+  }
 
   const next: AdmissionsScheduleState = {
     ...current,
@@ -302,6 +500,6 @@ export function bookApplicantScheduleSlot(input: {
       idx === applicantIdx ? updatedApplicant : a,
     ),
   };
-  persistSchedule(next);
+  persistLocalSchedule(next);
   return next;
 }

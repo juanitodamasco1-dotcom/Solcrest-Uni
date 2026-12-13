@@ -8,7 +8,7 @@ import { AdmissionsScheduleState } from '@/lib/portal-types';
 
 export async function GET() {
   try {
-    const schedule = loadAdmissionsSchedule();
+    const schedule = await loadAdmissionsSchedule();
     return NextResponse.json(schedule, { status: 200 });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Unable to load admissions schedule.';
@@ -19,7 +19,7 @@ export async function GET() {
 export async function PUT(request: Request) {
   try {
     const body = (await request.json()) as Partial<AdmissionsScheduleState>;
-    const saved = saveAdmissionsSchedule(body);
+    const saved = await saveAdmissionsSchedule(body);
     return NextResponse.json(saved, { status: 200 });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Unable to save admissions schedule.';
@@ -36,7 +36,7 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
-    const updated = bookApplicantScheduleSlot({
+    const updated = await bookApplicantScheduleSlot({
       applicantId: body.applicantId,
       slotId: body.slotId,
     });

@@ -10,7 +10,7 @@ export async function POST(request: Request) {
     const contact = typeof body.contact === 'string' ? body.contact : '';
     const password = typeof body.password === 'string' ? body.password : '';
 
-    const session = loginContactStudent(contact, password);
+    const session = await loginContactStudent(contact, password);
     return NextResponse.json(session, { status: 200 });
   } catch (err) {
     const message =

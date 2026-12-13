@@ -7,7 +7,7 @@ import {
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Partial<RegisterContactPayload>;
-    const result = registerContactStudent({
+    const result = await registerContactStudent({
       firstName: String(body.firstName || ''),
       middleName: typeof body.middleName === 'string' ? body.middleName : '',
       lastName: String(body.lastName || ''),

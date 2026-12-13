@@ -11,6 +11,7 @@ import {
   SunnCollegeCode,
   SunnYearLevel,
 } from '@/lib/portal-types';
+import { createAdminClient } from '@/lib/supabase/admin';
 
 const ALLOWED_CAMPUSES = new Set<SunnCampusName>([
   'Solcrest Main Campus',
@@ -187,6 +188,11 @@ function verifyPassword(password: string, salt: string, expectedHex: string): bo
   return crypto.timingSafeEqual(derived, expected);
 }
 
+function generateCandidateStudentId(studentType: StudentType): string {
+  const num = crypto.randomInt(10000, 99999);
+  return studentType === 'freshman' ? `SPSU-2026-${num}` : `2026-${num}`;
+}
+
 function generateUniqueStudentId(
   studentType: StudentType,
   store: StudentStoreSchema,
@@ -195,9 +201,7 @@ function generateUniqueStudentId(
     Object.values(store.students).map((s) => s.studentIdNumber),
   );
   for (let attempt = 0; attempt < 25; attempt += 1) {
-    const num = crypto.randomInt(10000, 99999);
-    const candidate =
-      studentType === 'freshman' ? `SPSU-2026-${num}` : `2026-${num}`;
+    const candidate = generateCandidateStudentId(studentType);
     if (!existing.has(candidate)) {
       return candidate;
     }
@@ -291,6 +295,70 @@ function toPublicProfile(record: StoredStudentRecord): StudentAccountProfile {
   };
 }
 
+function mapSupabaseAccountRow(row: Record<string, unknown>): StoredStudentRecord {
+  return {
+    uid: String(row.uid),
+    firstName: String(row.first_name || ''),
+    middleName: String(row.middle_name || ''),
+    lastName: String(row.last_name || ''),
+    suffix: String(row.suffix || ''),
+    fullName: String(row.full_name || ''),
+    email: String(row.email || ''),
+    normalizedEmail: String(row.normalized_email || ''),
+    phoneNumber: String(row.phone_number || ''),
+    normalizedPhone: String(row.normalized_phone || ''),
+    studentIdNumber: String(row.student_id_number || ''),
+    studentType: row.student_type === 'continuing' ? 'continuing' : 'freshman',
+    campus: row.campus as SunnCampusName,
+    collegeCode: row.college_code as SunnCollegeCode,
+    program: String(row.program || ''),
+    yearLevel: row.year_level as SunnYearLevel,
+    passwordSalt: String(row.password_salt || ''),
+    passwordHash: String(row.password_hash || ''),
+    createdAt: String(row.created_at || ''),
+    updatedAt: String(row.updated_at || ''),
+    enrollments: {},
+    tickets: [],
+  };
+}
+
+function mapSupabaseEnrollmentRow(row: Record<string, unknown>): StoredEnrollmentRecord {
+  return {
+    termId: (ALLOWED_TERMS.has(row.term_id as AcademicTerm)
+      ? row.term_id
+      : '2026-1') as AcademicTerm,
+    studentType: row.student_type === 'continuing' ? 'continuing' : 'freshman',
+    currentStep: Number(row.current_step ?? 1),
+    maxReachedStep: Number(row.max_reached_step ?? 1),
+    enlistedCourseCodes: Array.isArray(row.enlisted_course_codes)
+      ? row.enlisted_course_codes.map(String)
+      : [],
+    selectedScholarships: Array.isArray(row.selected_scholarships)
+      ? row.selected_scholarships.map(String)
+      : ['unifast'],
+    paymentPlan: row.payment_plan === 'installment' ? 'installment' : 'full',
+    orVerified: Boolean(row.or_verified),
+    orReference: String(row.or_reference || ''),
+    paymentMethod: String(row.payment_method || ''),
+    orientationRsvp: Boolean(row.orientation_rsvp),
+    kitClaimScheduled: Boolean(row.kit_claim_scheduled),
+    pickupSlot: String(row.pickup_slot || 'Aug 18, 2026 • 1:00 PM – 4:00 PM'),
+    updatedAt: String(row.updated_at || new Date().toISOString()),
+  };
+}
+
+function mapSupabaseTicketRow(row: Record<string, unknown>): RegistrarTicket {
+  const status = row.status === 'resolved' ? 'resolved' : 'open';
+  return {
+    id: String(row.id),
+    subject: String(row.subject),
+    category: String(row.category),
+    message: String(row.message),
+    status,
+    createdAt: String(row.display_time || row.created_at || ''),
+  };
+}
+
 export interface RegisterContactPayload {
   firstName: string;
   middleName?: string;
@@ -307,9 +375,9 @@ export interface RegisterContactPayload {
   yearLevel: SunnYearLevel;
 }
 
-export function registerContactStudent(input: RegisterContactPayload): {
+export async function registerContactStudent(input: RegisterContactPayload): Promise<{
   registeredContact: string;
-} {
+}> {
   const firstName = typeof input.firstName === 'string' ? input.firstName.trim().slice(0, 50) : '';
   const middleName = typeof input.middleName === 'string' ? input.middleName.trim().slice(0, 50) : '';
   const lastName = typeof input.lastName === 'string' ? input.lastName.trim().slice(0, 50) : '';
@@ -359,6 +427,95 @@ export function registerContactStudent(input: RegisterContactPayload): {
 
   const normalizedEmail = rawEmail ? normalizeEmail(rawEmail) : '';
   const normalizedPhone = rawPhone ? normalizePhone(rawPhone) : '';
+  const uid = `stu_${crypto.randomBytes(12).toString('hex')}`;
+  const passwordSalt = crypto.randomBytes(16).toString('hex');
+  const passwordHash = hashPassword(password, passwordSalt);
+  const now = new Date().toISOString();
+
+  const admin = createAdminClient();
+  if (admin) {
+    if (normalizedEmail) {
+      const { data: dupEmail } = await admin
+        .from('student_accounts')
+        .select('uid')
+        .eq('normalized_email', normalizedEmail)
+        .maybeSingle();
+      if (dupEmail) {
+        throw new Error('An account with this Gmail/email address already exists. Please sign in.');
+      }
+    }
+    if (normalizedPhone) {
+      const { data: dupPhone } = await admin
+        .from('student_accounts')
+        .select('uid')
+        .eq('normalized_phone', normalizedPhone)
+        .maybeSingle();
+      if (dupPhone) {
+        throw new Error('An account with this cellphone number already exists. Please sign in.');
+      }
+    }
+
+    let studentIdNumber = generateCandidateStudentId(input.studentType);
+    for (let attempt = 0; attempt < 10; attempt += 1) {
+      const { data: existingId } = await admin
+        .from('student_accounts')
+        .select('uid')
+        .eq('student_id_number', studentIdNumber)
+        .maybeSingle();
+      if (!existingId) break;
+      studentIdNumber = generateCandidateStudentId(input.studentType);
+    }
+
+    const { error: insertErr } = await admin.from('student_accounts').insert({
+      uid,
+      student_id_number: studentIdNumber,
+      first_name: firstName,
+      middle_name: middleName,
+      last_name: lastName,
+      suffix,
+      full_name: fullName,
+      email: normalizedEmail,
+      normalized_email: normalizedEmail,
+      phone_number: rawPhone ? normalizedPhone : '',
+      normalized_phone: normalizedPhone,
+      student_type: input.studentType,
+      campus: input.campus,
+      college_code: input.collegeCode,
+      program,
+      year_level: input.yearLevel,
+      password_salt: passwordSalt,
+      password_hash: passwordHash,
+    });
+
+    if (insertErr) {
+      throw new Error(`Unable to register student account: ${insertErr.message}`);
+    }
+
+    const { error: enrollErr } = await admin.from('student_enrollments').insert({
+      student_uid: uid,
+      term_id: '2026-1',
+      student_type: input.studentType,
+      current_step: 1,
+      max_reached_step: 1,
+      enlisted_course_codes: [],
+      selected_scholarships: ['unifast'],
+      payment_plan: 'full',
+      or_verified: false,
+      or_reference: '',
+      payment_method: '',
+      orientation_rsvp: false,
+      kit_claim_scheduled: false,
+      pickup_slot: 'Aug 18, 2026 • 1:00 PM – 4:00 PM',
+    });
+
+    if (enrollErr) {
+      throw new Error(`Unable to initialize enrollment record: ${enrollErr.message}`);
+    }
+
+    return {
+      registeredContact: rawPhone ? normalizedPhone : normalizedEmail,
+    };
+  }
 
   const store = loadStore();
   for (const existing of Object.values(store.students)) {
@@ -370,12 +527,7 @@ export function registerContactStudent(input: RegisterContactPayload): {
     }
   }
 
-  const uid = `stu_${crypto.randomBytes(12).toString('hex')}`;
   const studentIdNumber = generateUniqueStudentId(input.studentType, store);
-  const passwordSalt = crypto.randomBytes(16).toString('hex');
-  const passwordHash = hashPassword(password, passwordSalt);
-  const now = new Date().toISOString();
-
   const initialEnrollment: StoredEnrollmentRecord = {
     termId: '2026-1',
     studentType: input.studentType,
@@ -422,18 +574,17 @@ export function registerContactStudent(input: RegisterContactPayload): {
 
   persistStore(store);
 
-  // Do NOT return studentIdNumber before the student has finished logging in.
   return {
     registeredContact: rawPhone ? normalizedPhone : normalizedEmail,
   };
 }
 
-export function loginContactStudent(contactRaw: string, password: string): {
+export async function loginContactStudent(contactRaw: string, password: string): Promise<{
   token: string;
   profile: StudentAccountProfile;
   enrollment: StoredEnrollmentRecord | null;
   tickets: RegistrarTicket[];
-} {
+}> {
   const contact = typeof contactRaw === 'string' ? contactRaw.trim() : '';
   const pass = typeof password === 'string' ? password : '';
 
@@ -443,6 +594,52 @@ export function loginContactStudent(contactRaw: string, password: string): {
 
   const isEmailLookup = contact.includes('@');
   const normalizedTarget = isEmailLookup ? normalizeEmail(contact) : normalizePhone(contact);
+
+  const admin = createAdminClient();
+  if (admin) {
+    const column = isEmailLookup ? 'normalized_email' : 'normalized_phone';
+    const { data: accountRow, error } = await admin
+      .from('student_accounts')
+      .select('*')
+      .eq(column, normalizedTarget)
+      .maybeSingle();
+
+    if (error || !accountRow) {
+      throw new Error('Invalid contact information or password. Please check your credentials.');
+    }
+
+    const mapped = mapSupabaseAccountRow(accountRow as Record<string, unknown>);
+    if (!verifyPassword(pass, mapped.passwordSalt, mapped.passwordHash)) {
+      throw new Error('Invalid contact information or password. Please check your credentials.');
+    }
+
+    const [enrollRes, ticketsRes] = await Promise.all([
+      admin
+        .from('student_enrollments')
+        .select('*')
+        .eq('student_uid', mapped.uid)
+        .eq('term_id', '2026-1')
+        .maybeSingle(),
+      admin
+        .from('registrar_tickets')
+        .select('*')
+        .eq('student_uid', mapped.uid)
+        .order('created_at', { ascending: false })
+        .limit(20),
+    ]);
+
+    const token = signSessionToken(mapped.uid);
+    return {
+      token,
+      profile: toPublicProfile(mapped),
+      enrollment: enrollRes.data
+        ? mapSupabaseEnrollmentRow(enrollRes.data as Record<string, unknown>)
+        : null,
+      tickets: (ticketsRes.data || []).map((t) =>
+        mapSupabaseTicketRow(t as Record<string, unknown>),
+      ),
+    };
+  }
 
   const store = loadStore();
   const matched = Object.values(store.students).find((student) =>
@@ -464,11 +661,48 @@ export function loginContactStudent(contactRaw: string, password: string): {
   };
 }
 
-export function getStudentSessionData(uid: string): {
+export async function getStudentSessionData(uid: string): Promise<{
   profile: StudentAccountProfile;
   enrollment: StoredEnrollmentRecord | null;
   tickets: RegistrarTicket[];
-} | null {
+} | null> {
+  const admin = createAdminClient();
+  if (admin) {
+    const { data: accountRow } = await admin
+      .from('student_accounts')
+      .select('*')
+      .eq('uid', uid)
+      .maybeSingle();
+
+    if (!accountRow) return null;
+
+    const mapped = mapSupabaseAccountRow(accountRow as Record<string, unknown>);
+    const [enrollRes, ticketsRes] = await Promise.all([
+      admin
+        .from('student_enrollments')
+        .select('*')
+        .eq('student_uid', uid)
+        .eq('term_id', '2026-1')
+        .maybeSingle(),
+      admin
+        .from('registrar_tickets')
+        .select('*')
+        .eq('student_uid', uid)
+        .order('created_at', { ascending: false })
+        .limit(20),
+    ]);
+
+    return {
+      profile: toPublicProfile(mapped),
+      enrollment: enrollRes.data
+        ? mapSupabaseEnrollmentRow(enrollRes.data as Record<string, unknown>)
+        : null,
+      tickets: (ticketsRes.data || []).map((t) =>
+        mapSupabaseTicketRow(t as Record<string, unknown>),
+      ),
+    };
+  }
+
   const store = loadStore();
   const record = store.students[uid];
   if (!record) return null;
@@ -479,14 +713,10 @@ export function getStudentSessionData(uid: string): {
   };
 }
 
-export function saveContactStudentEnrollment(
+export async function saveContactStudentEnrollment(
   uid: string,
   payload: Partial<StoredEnrollmentRecord>,
-): StoredEnrollmentRecord | null {
-  const store = loadStore();
-  const record = store.students[uid];
-  if (!record) return null;
-
+): Promise<StoredEnrollmentRecord | null> {
   const termId: AcademicTerm =
     payload.termId && ALLOWED_TERMS.has(payload.termId) ? payload.termId : '2026-1';
   const studentType: StudentType =
@@ -532,22 +762,61 @@ export function saveContactStudentEnrollment(
     updatedAt: new Date().toISOString(),
   };
 
+  const admin = createAdminClient();
+  if (admin) {
+    const { data: accountRow } = await admin
+      .from('student_accounts')
+      .select('uid')
+      .eq('uid', uid)
+      .maybeSingle();
+    if (!accountRow) return null;
+
+    const { data: savedRow, error } = await admin
+      .from('student_enrollments')
+      .upsert(
+        {
+          student_uid: uid,
+          term_id: updated.termId,
+          student_type: updated.studentType,
+          current_step: updated.currentStep,
+          max_reached_step: updated.maxReachedStep,
+          enlisted_course_codes: updated.enlistedCourseCodes,
+          selected_scholarships: updated.selectedScholarships,
+          payment_plan: updated.paymentPlan,
+          or_verified: updated.orVerified,
+          or_reference: updated.orReference,
+          payment_method: updated.paymentMethod,
+          orientation_rsvp: updated.orientationRsvp,
+          kit_claim_scheduled: updated.kitClaimScheduled,
+          pickup_slot: updated.pickupSlot,
+        },
+        { onConflict: 'student_uid,term_id' },
+      )
+      .select('*')
+      .single();
+
+    if (error) {
+      throw new Error(`Unable to save enrollment progress: ${error.message}`);
+    }
+    return mapSupabaseEnrollmentRow(savedRow as Record<string, unknown>);
+  }
+
+  const store = loadStore();
+  const record = store.students[uid];
+  if (!record) return null;
+
   record.enrollments[termId] = updated;
   record.updatedAt = updated.updatedAt;
   persistStore(store);
   return updated;
 }
 
-export function addContactStudentTicket(
+export async function addContactStudentTicket(
   uid: string,
   subjectRaw: string,
   categoryRaw: string,
   messageRaw: string,
-): RegistrarTicket | null {
-  const store = loadStore();
-  const record = store.students[uid];
-  if (!record) return null;
-
+): Promise<RegistrarTicket | null> {
   const subject = subjectRaw.trim().slice(0, 140);
   const category = categoryRaw.trim().slice(0, 80);
   const message = messageRaw.trim().slice(0, 1000);
@@ -566,6 +835,34 @@ export function addContactStudentTicket(
       minute: '2-digit',
     }),
   };
+
+  const admin = createAdminClient();
+  if (admin) {
+    const { data: accountRow } = await admin
+      .from('student_accounts')
+      .select('uid')
+      .eq('uid', uid)
+      .maybeSingle();
+    if (!accountRow) return null;
+
+    const { error } = await admin.from('registrar_tickets').insert({
+      id: ticket.id,
+      student_uid: uid,
+      subject: ticket.subject,
+      category: ticket.category,
+      message: ticket.message,
+      status: ticket.status,
+      display_time: ticket.createdAt,
+    });
+    if (error) {
+      throw new Error(`Unable to submit registrar inquiry: ${error.message}`);
+    }
+    return ticket;
+  }
+
+  const store = loadStore();
+  const record = store.students[uid];
+  if (!record) return null;
 
   record.tickets = [ticket, ...(record.tickets || [])].slice(0, 20);
   persistStore(store);
