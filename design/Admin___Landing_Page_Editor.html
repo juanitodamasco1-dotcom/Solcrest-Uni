@@ -1,0 +1,500 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veritas University — Admin Landing Page Editor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6293d5fcefd0937e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#057A55',
+        'on-success': '#FFFFFF',
+        'success-container': '#DEF7EC',
+        'on-success-container': '#03543F',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'light-primary': '#002046',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B365D',
+        'light-on-primary-container': '#D6E3FF',
+        'light-secondary': '#006C53',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#95F1D0',
+        'light-on-secondary-container': '#00513E',
+        'light-tertiary': '#9B4500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCA',
+        'light-on-tertiary-container': '#532200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9FD',
+        'light-on-background': '#1A1B1E',
+        'light-surface': '#FAF9FD',
+        'light-surface-dim': '#DAD9DD',
+        'light-surface-bright': '#FAF9FD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F7',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-surface-container-highest': '#E3E2E6',
+        'light-on-surface': '#1A1B1E',
+        'light-surface-variant': '#E0E2EC',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2F3033',
+        'light-inverse-on-surface': '#F1F0F4',
+        'light-inverse-primary': '#AEC7F7',
+        'dark-primary': '#AEC7F7',
+        'dark-on-primary': '#143057',
+        'dark-primary-container': '#1B365D',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#7CD8B8',
+        'dark-on-secondary': '#00382A',
+        'dark-secondary-container': '#007459',
+        'dark-on-secondary-container': '#9AF6D5',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#5C2600',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1B1E',
+        'dark-surface-container': '#1E2022',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E2E6',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E3E2E6',
+        'dark-inverse-on-surface': '#2F3033',
+        'dark-inverse-primary': '#465F88',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Libre Franklin"', 'sans-serif'],
+        'headline': ['"Libre Franklin"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&amp;family=Source+Sans+3:wght@400;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Admin Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <div class="min-w-0">
+            <div class="font-headline text-title-md text-light-primary leading-tight truncate">Veritas Admin CMS</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant truncate">Landing Page Content Manager</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <span id="publish-status-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+            <span>Published</span>
+          </span>
+
+          <button id="btn-reset-defaults" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+            <span data-design-text-token="label-lg">Reset</span>
+          </button>
+
+          <button id="btn-publish" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">publish</span>
+            <span data-design-text-token="label-lg">Publish Changes</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Subheader & Section Filter Tabs -->
+    <section class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface">Edit Enrollment Landing Page</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Update hero copy, enrollment status, key dates, and Registrar Help Desk details. Changes preview live on the right.</p>
+        </div>
+        <div class="flex items-center gap-2 text-body-sm text-light-on-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">person</span>
+          <span class="font-label text-label-md text-light-on-surface">Registrar Admin</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace: Editor Form (Left 7 cols) + Live Preview (Right 5 cols) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT COLUMN: Editable Sections -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+
+          <!-- Section 1: Hero & Term Status -->
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-5">
+            <header class="flex items-center justify-between gap-4 pb-3 border-b border-light-outline-variant">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">web</span>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Hero Banner &amp; Enrollment Status</h2>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="toggle-enrollment-open" type="checkbox" checked class="rounded border-light-outline text-light-primary focus:ring-light-primary">
+                <span class="font-label text-label-md text-light-on-surface">Enrollment Open</span>
+              </label>
+            </header>
+
+            <div class="flex flex-col gap-4">
+              <div>
+                <label for="input-term-badge" class="block font-label text-label-md text-light-on-surface mb-1.5">Academic Term Badge</label>
+                <input id="input-term-badge" type="text" value="1st Semester, AY 2026–2027 • Enrollment Open" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+
+              <div>
+                <label for="input-hero-title" class="block font-label text-label-md text-light-on-surface mb-1.5">Hero Headline</label>
+                <input id="input-hero-title" type="text" value="Complete your college enrollment in one clear, guided portal." class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+
+              <div>
+                <label for="input-hero-desc" class="block font-label text-label-md text-light-on-surface mb-1.5">Hero Description</label>
+                <textarea id="input-hero-desc" rows="3" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">Whether you are a 1st-Time Incoming Freshman confirming your admission or a Continuing Student enlisting for the new term, manage clearances, schedules, scholarships, payment, and your official COR online.</textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="input-cta-freshman" class="block font-label text-label-md text-light-on-surface mb-1.5">Primary Button (Freshman)</label>
+                  <input id="input-cta-freshman" type="text" value="Enter Freshman Portal" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+                <div>
+                  <label for="input-cta-continuing" class="block font-label text-label-md text-light-on-surface mb-1.5">Secondary Button (Continuing)</label>
+                  <input id="input-cta-continuing" type="text" value="Enter Continuing Portal" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Section 2: Key Enrollment Dates -->
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-5">
+            <header class="flex items-center justify-between gap-4 pb-3 border-b border-light-outline-variant">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">calendar_month</span>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Important Dates &amp; Deadlines</h2>
+              </div>
+              <button id="btn-add-date" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary font-label text-label-md text-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span>Add Date</span>
+              </button>
+            </header>
+
+            <div id="dates-editor-list" class="flex flex-col gap-3">
+              <!-- Rendered by JS -->
+            </div>
+          </article>
+
+          <!-- Section 3: Pathway Cards Visibility & Copy -->
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-5">
+            <header class="flex items-center gap-2.5 pb-3 border-b border-light-outline-variant">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">view_agenda</span>
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Student Pathway Cards</h2>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md text-light-on-surface">Freshman Pathway</span>
+                  <input id="toggle-freshman-card" type="checkbox" checked aria-label="Show Freshman Pathway Card" class="rounded border-light-outline text-light-primary focus:ring-light-primary">
+                </div>
+                <input id="input-freshman-sub" type="text" value="For admitted first-year applicants holding a Notice of Admission for AY 2026–2027." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-body-sm text-light-on-surface">
+              </div>
+
+              <div class="p-4 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md text-light-on-surface">Continuing Pathway</span>
+                  <input id="toggle-continuing-card" type="checkbox" checked aria-label="Show Continuing Pathway Card" class="rounded border-light-outline text-light-primary focus:ring-light-primary">
+                </div>
+                <input id="input-continuing-sub" type="text" value="For current Veritas University students advancing to 2nd, 3rd, or 4th Year standing." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-body-sm text-light-on-surface">
+              </div>
+            </div>
+          </article>
+
+          <!-- Section 4: Help Desk Contact Details -->
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-5">
+            <header class="flex items-center gap-2.5 pb-3 border-b border-light-outline-variant">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">support_agent</span>
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Registrar &amp; Admissions Help Desk</h2>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="input-hotline" class="block font-label text-label-md text-light-on-surface mb-1.5">Registrar Hotline</label>
+                <input id="input-hotline" type="text" value="(02) 8555-0192" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-mono text-mono-sm text-light-on-surface tabular-nums">
+              </div>
+              <div>
+                <label for="input-email" class="block font-label text-label-md text-light-on-surface mb-1.5">Admissions Email</label>
+                <input id="input-email" type="email" value="admissions@veritas.edu.ph" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-mono text-mono-sm text-light-on-surface">
+              </div>
+              <div>
+                <label for="input-hours" class="block font-label text-label-md text-light-on-surface mb-1.5">Office Hours</label>
+                <input id="input-hours" type="text" value="Mon–Fri, 8:00 AM – 5:00 PM" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md text-light-on-surface">
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- RIGHT COLUMN: Live Landing Page Preview -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-20 flex flex-col gap-5">
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+            <header class="px-5 py-3.5 bg-light-surface-container-low border-b border-light-outline-variant flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">visibility</span>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Live Landing Page Preview</h2>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">LandingPage</span>
+            </header>
+
+            <div class="p-5 flex flex-col gap-5">
+              <!-- Preview Hero -->
+              <div class="p-4 rounded border border-light-outline-variant bg-light-surface flex flex-col gap-3">
+                <span id="preview-term-badge" class="self-start inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                  1st Semester, AY 2026–2027 • Enrollment Open
+                </span>
+                <h3 id="preview-hero-title" class="font-headline text-headline-sm text-light-on-surface">
+                  Complete your college enrollment in one clear, guided portal.
+                </h3>
+                <p id="preview-hero-desc" class="font-body text-body-sm text-light-on-surface-variant">
+                  Whether you are a 1st-Time Incoming Freshman confirming your admission or a Continuing Student enlisting for the new term, manage clearances, schedules, scholarships, payment, and your official COR online.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <span id="preview-cta-freshman" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Enter Freshman Portal</span>
+                  <span id="preview-cta-continuing" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-sm">Enter Continuing Portal</span>
+                </div>
+              </div>
+
+              <!-- Preview Dates -->
+              <div class="flex flex-col gap-2">
+                <div class="font-label text-label-md text-light-on-surface-variant">Key Dates Preview</div>
+                <div id="preview-dates-list" class="divide-y divide-light-outline-variant rounded border border-light-outline-variant bg-light-surface-container-low">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+
+              <!-- Preview Help Desk -->
+              <div class="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
+                <div class="font-label text-label-md text-light-on-surface">Help Desk Contact Preview</div>
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="text-light-on-surface-variant">Hotline</span>
+                  <span id="preview-hotline" class="font-mono text-mono-sm text-light-on-surface tabular-nums">(02) 8555-0192</span>
+                </div>
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="text-light-on-surface-variant">Email</span>
+                  <span id="preview-email" class="font-mono text-mono-sm text-light-primary">admissions@veritas.edu.ph</span>
+                </div>
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="text-light-on-surface-variant">Hours</span>
+                  <span id="preview-hours" class="font-body text-body-sm text-light-on-surface">Mon–Fri, 8:00 AM – 5:00 PM</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Publish Feedback Banner -->
+          <div id="publish-toast" class="hidden rounded-md border border-on-success-container bg-success-container text-on-success-container p-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <div class="font-label text-label-md">Landing page changes published to the live student portal.</div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const datesData = [
+        { label: 'Freshmen Document Submission & Advising', date: 'Aug 3 – Aug 10, 2026' },
+        { label: 'Continuing Student Course Enlistment', date: 'Aug 5 – Aug 14, 2026' },
+        { label: 'Freshmen Orientation & Campus Tour', date: 'Aug 20, 2026' },
+        { label: 'First Day of Classes', date: 'Aug 24, 2026' }
+      ];
+
+      function markDirty() {
+        const badge = document.getElementById('publish-status-badge');
+        badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md';
+        badge.innerHTML = '<span class="material-symbols-outlined text-label-md" aria-hidden="true">edit</span><span>Unsaved Changes</span>';
+        document.getElementById('publish-toast').classList.add('hidden');
+      }
+
+      function renderDates() {
+        const editorList = document.getElementById('dates-editor-list');
+        const previewList = document.getElementById('preview-dates-list');
+        editorList.innerHTML = '';
+        previewList.innerHTML = '';
+
+        datesData.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-1 sm:grid-cols-12 gap-2 items-center';
+          row.innerHTML = `
+            <input type="text" value="${item.label}" aria-label="Event label" class="date-label-input sm:col-span-7 rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-body text-body-md text-light-on-surface" />
+            <input type="text" value="${item.date}" aria-label="Event date" class="date-val-input sm:col-span-4 rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-mono text-mono-sm text-light-primary tabular-nums" />
+            <button type="button" aria-label="Remove date" class="remove-date-btn sm:col-span-1 inline-flex items-center justify-center p-1.5 rounded border border-light-outline-variant text-light-error hover:bg-light-error-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+            </button>
+          `;
+          row.querySelector('.date-label-input').addEventListener('input', (e) => {
+            datesData[idx].label = e.target.value;
+            renderPreviewDates();
+            markDirty();
+          });
+          row.querySelector('.date-val-input').addEventListener('input', (e) => {
+            datesData[idx].date = e.target.value;
+            renderPreviewDates();
+            markDirty();
+          });
+          row.querySelector('.remove-date-btn').addEventListener('click', () => {
+            datesData.splice(idx, 1);
+            renderDates();
+            markDirty();
+          });
+          editorList.appendChild(row);
+        });
+
+        renderPreviewDates();
+      }
+
+      function renderPreviewDates() {
+        const previewList = document.getElementById('preview-dates-list');
+        previewList.innerHTML = datesData.map(d => `
+          <div class="px-3 py-2 flex items-center justify-between gap-2 text-body-sm">
+            <span class="text-light-on-surface truncate">${d.label}</span>
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">${d.date}</span>
+          </div>
+        `).join('');
+      }
+
+      function syncHeroAndContact() {
+        const isOpen = document.getElementById('toggle-enrollment-open').checked;
+        const badge = document.getElementById('preview-term-badge');
+        badge.textContent = document.getElementById('input-term-badge').value;
+        badge.className = isOpen
+          ? 'self-start inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm'
+          : 'self-start inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
+
+        document.getElementById('preview-hero-title').textContent = document.getElementById('input-hero-title').value;
+        document.getElementById('preview-hero-desc').textContent = document.getElementById('input-hero-desc').value;
+        document.getElementById('preview-cta-freshman').textContent = document.getElementById('input-cta-freshman').value;
+        document.getElementById('preview-cta-continuing').textContent = document.getElementById('input-cta-continuing').value;
+        document.getElementById('preview-hotline').textContent = document.getElementById('input-hotline').value;
+        document.getElementById('preview-email').textContent = document.getElementById('input-email').value;
+        document.getElementById('preview-hours').textContent = document.getElementById('input-hours').value;
+      }
+
+      ['input-term-badge', 'input-hero-title', 'input-hero-desc', 'input-cta-freshman', 'input-cta-continuing', 'input-hotline', 'input-email', 'input-hours', 'toggle-enrollment-open']
+        .forEach((id) => {
+          document.getElementById(id).addEventListener('input', () => {
+            syncHeroAndContact();
+            markDirty();
+          });
+        });
+
+      document.getElementById('btn-add-date').addEventListener('click', () => {
+        datesData.push({ label: 'Late Enrollment Period', date: 'Aug 17 – Aug 21, 2026' });
+        renderDates();
+        markDirty();
+      });
+
+      document.getElementById('btn-publish').addEventListener('click', () => {
+        const badge = document.getElementById('publish-status-badge');
+        badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md';
+        badge.innerHTML = '<span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span><span>Published</span>';
+        document.getElementById('publish-toast').classList.remove('hidden');
+      });
+
+      renderDates();
+      syncHeroAndContact();
+    })();
+  </script>
+
+
+</body></html>

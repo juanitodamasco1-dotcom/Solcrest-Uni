@@ -1,0 +1,803 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veritas University — Advising &amp; Course Enlistment</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6293d5fcefd0937e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#057A55',
+        'on-success': '#FFFFFF',
+        'success-container': '#DEF7EC',
+        'on-success-container': '#03543F',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'light-primary': '#002046',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B365D',
+        'light-on-primary-container': '#D6E3FF',
+        'light-secondary': '#006C53',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#95F1D0',
+        'light-on-secondary-container': '#00513E',
+        'light-tertiary': '#9B4500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCA',
+        'light-on-tertiary-container': '#532200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9FD',
+        'light-on-background': '#1A1B1E',
+        'light-surface': '#FAF9FD',
+        'light-surface-dim': '#DAD9DD',
+        'light-surface-bright': '#FAF9FD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F7',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-surface-container-highest': '#E3E2E6',
+        'light-on-surface': '#1A1B1E',
+        'light-surface-variant': '#E0E2EC',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2F3033',
+        'light-inverse-on-surface': '#F1F0F4',
+        'light-inverse-primary': '#AEC7F7',
+        'dark-primary': '#AEC7F7',
+        'dark-on-primary': '#143057',
+        'dark-primary-container': '#1B365D',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#7CD8B8',
+        'dark-on-secondary': '#00382A',
+        'dark-secondary-container': '#007459',
+        'dark-on-secondary-container': '#9AF6D5',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#5C2600',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1B1E',
+        'dark-surface-container': '#1E2022',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E2E6',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E3E2E6',
+        'dark-inverse-on-surface': '#2F3033',
+        'dark-inverse-primary': '#465F88',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Libre Franklin"', 'sans-serif'],
+        'headline': ['"Libre Franklin"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&amp;family=Source+Sans+3:wght@400;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen">
+
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Navigation Bar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4 min-w-0">
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">school</span>
+            </div>
+            <div class="hidden sm:block">
+              <div class="font-headline text-title-md text-light-primary leading-tight">Veritas University</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant">Student Enrollment Portal</div>
+            </div>
+          </div>
+
+          <div class="h-6 w-px bg-light-outline-variant hidden md:block"></div>
+
+          <div class="hidden md:flex items-center gap-2">
+            <label for="term-select" class="sr-only">Academic Term</label>
+            <select id="term-select" class="rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="2026-1" selected>1st Semester, AY 2026–2027</option>
+              <option value="2026-2">2nd Semester, AY 2026–2027 (Preview)</option>
+              <option value="2025-S">Midyear Term, AY 2025–2026</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <button id="notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-error text-light-on-error tabular-nums">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">2</span>
+              </span>
+            </button>
+            <div id="notif-panel" class="hidden absolute right-0 mt-2 w-80 rounded-md border border-light-outline-variant bg-light-surface-container-lowest shadow-lg p-4 z-40">
+              <div class="flex items-center justify-between pb-2 mb-2 border-b border-light-outline-variant">
+                <span class="font-label text-label-lg text-light-on-surface">Registrar Notices</span>
+                <span class="font-label text-label-sm text-light-primary">2 Unread</span>
+              </div>
+              <div class="flex flex-col gap-3">
+                <div class="p-2.5 rounded bg-light-surface-container-low">
+                  <div class="font-label text-label-md text-light-on-surface">Advising Approved</div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Dr. Elena Santos approved your 3rd Year course plan (up to 24.0 units).</p>
+                </div>
+                <div class="p-2.5 rounded bg-light-surface-container-low">
+                  <div class="font-label text-label-md text-light-on-surface">Enlistment Deadline</div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Lock your enlisted sections before Aug 14, 2026 at 5:00 PM.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 pl-3 border-l border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwUEfKma67uTQW_b0nZc1NjpXWpGZYQ6mYYpYnYo99U6pyeqk3daFkrtS0zc2MDHy9_PODubNq_VOj33vVmo4rytihNmUdDjMkBPXmwc-8dzfnJowcbVR1IMnvmjK3liL7DD1I7EHSMwfYsWUR8wLOhrf4ButgqpX2aKY2PwA32MLVAChgrKH0u277IWQkNtaT0clqbqT61ETVRNKC1gtdnlCAeRpsR-H-b26jAHiOTO2FZYe7BWeOEQ" alt="Student portrait" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="c416eeef7feaf4f4===../../images/student_avatar.jpg">
+            <div class="hidden sm:block text-left">
+              <div class="flex items-center gap-2">
+                <span class="font-label text-label-lg text-light-on-surface">Camille Mendoza</span>
+                <span id="profile-id" class="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-light-surface-container-low text-light-primary tabular-nums">2024-01947</span>
+              </div>
+              <div id="profile-meta" class="font-body text-body-sm text-light-on-surface-variant">BS Computer Science • 3rd Year (Continuing)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Subheader: Student Type Switcher & Horizontal Stepper (Step 2 Active) -->
+    <section class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col gap-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface">Advising &amp; Course Enlistment</h1>
+            <p id="flow-subtitle" class="font-body text-body-md text-light-on-surface-variant">
+              Select sections, check prerequisites, and verify your conflict-free weekly timetable.
+            </p>
+          </div>
+
+          <div class="inline-flex p-1 rounded border border-light-outline-variant bg-light-surface-container-low self-start md:self-auto" role="group" aria-label="Student type switcher">
+            <button id="btn-mode-freshman" type="button" class="px-3.5 py-1.5 rounded-sm font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              1st-Time Freshman
+            </button>
+            <button id="btn-mode-continuing" type="button" class="px-3.5 py-1.5 rounded-sm font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change">
+              Continuing Student
+            </button>
+          </div>
+        </div>
+
+        <nav aria-label="Enrollment steps" class="overflow-x-auto pb-1">
+          <ol id="stepper-nav" class="grid grid-cols-7 min-w-[780px] gap-2">
+            <!-- Populated by JS with Step 2 active -->
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace (70% Left / 30% Right) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT COLUMN (70% -> 8 cols) -->
+        <div class="lg:col-span-8 flex flex-col gap-6">
+
+          <!-- Advising Approval Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">assignment_turned_in</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Academic Advising Clearance</h2>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Approved</span>
+                </div>
+                <p id="adviser-note" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">
+                  Faculty Adviser: Dr. Elena Santos (CCS) • Allowed Load: 12.0–24.0 Units • Curriculum: BSCS 2024
+                </p>
+              </div>
+            </div>
+            <div class="text-left sm:text-right shrink-0">
+              <div class="font-label text-label-sm text-light-on-surface-variant">Selected Load</div>
+              <div id="header-unit-counter" class="font-headline text-headline-md text-light-primary tabular-nums">12.0 / 24.0 Units</div>
+            </div>
+          </article>
+
+          <!-- CONTINUING STUDENT VIEW: Interactive Course Enlistment Table -->
+          <section id="continuing-enlistment-view" class="flex flex-col gap-6">
+            <article data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+              <div class="p-5 border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-light-on-surface">Available Courses for Enlistment</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Choose sections below. Schedule conflicts are checked automatically.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <div class="relative flex-1 sm:flex-initial">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant text-title-md" aria-hidden="true">search</span>
+                    <input id="course-search" type="search" placeholder="Search code or title..." class="w-full sm:w-52 pl-9 pr-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  </div>
+                  <select id="course-filter" aria-label="Filter courses" class="rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value="all">All Courses</option>
+                    <option value="enlisted">Enlisted Only</option>
+                    <option value="core">Core CS</option>
+                    <option value="ge">General Ed</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Course</th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Prerequisite</th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Section &amp; Schedule</th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant text-right">Units</th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="enlistment-tbody" class="divide-y divide-light-outline-variant">
+                    <!-- Rendered by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+
+          <!-- FRESHMAN VIEW: Pre-Assigned Block Section -->
+          <section id="freshman-block-view" class="hidden flex-col gap-6">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-4">
+              <header class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Pre-Assigned Block Section: BSCS-1A</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">First-year block schedules are curated by the College of Computer Studies.</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums">
+                  21.0 Units Assigned
+                </span>
+              </header>
+
+              <div class="overflow-x-auto rounded border border-light-outline-variant">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Code</th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Course Title</th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant text-right">Units</th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Schedule</th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Room</th>
+                    </tr>
+                  </thead>
+                  <tbody id="freshman-block-tbody" class="divide-y divide-light-outline-variant">
+                    <!-- Rendered by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+
+          <!-- WEEKLY VISUAL TIMETABLE (Shared, updates dynamically for both views) -->
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-4">
+            <header class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Weekly Visual Timetable</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Monday–Saturday schedule grid with room assignments and conflict status</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+                  <span>No Conflicts</span>
+                </span>
+                <span id="timetable-units-pill" class="px-2.5 py-1 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-md tabular-nums">12.0 Units</span>
+              </div>
+            </header>
+
+            <div class="overflow-x-auto">
+              <div id="weekly-timetable" class="grid grid-cols-6 min-w-[680px] gap-3">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </article>
+
+          <!-- Step Navigation Footer -->
+          <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg">Back to Clearance</span>
+            </button>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+              <span data-design-text-token="label-lg">Lock Enlistment &amp; Proceed to Assessment</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (30% -> 4 cols): Sticky Enrollment Status & Summary Sidebar -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-20 flex flex-col gap-5">
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Enrollment Status &amp; Summary</h2>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded bg-light-surface-container-low text-light-primary tabular-nums">2 / 7</span>
+            </header>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded bg-light-surface-container-low">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Enrolled Units</div>
+                <div id="sidebar-units" class="font-headline text-headline-md text-light-on-surface tabular-nums">12.0</div>
+              </div>
+              <div class="p-3 rounded bg-light-surface-container-low">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Est. Assessment</div>
+                <div id="sidebar-balance" class="font-headline text-headline-sm text-light-primary tabular-nums">₱29,350</div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <div class="font-label text-label-md text-light-on-surface-variant">Progress Breakdown</div>
+              <ul id="sidebar-step-list" class="flex flex-col gap-2">
+                <!-- Rendered by JS -->
+              </ul>
+            </div>
+          </article>
+
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">support_agent</span>
+              <h3 class="font-title text-title-md text-light-on-surface">Registrar &amp; Help Desk</h3>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              Need a prerequisite override or closed-section petition? Contact your College Secretary.
+            </p>
+            <div class="flex flex-col gap-2 pt-1">
+              <a href="#petition" class="flex items-center justify-between p-2.5 rounded bg-light-surface-container-low hover:bg-light-surface-container text-light-primary font-label text-label-md transition-colors duration-state-change">
+                <span>Request Section Override</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </a>
+              <div class="flex items-center justify-between px-2.5 py-1.5 text-body-sm text-light-on-surface-variant">
+                <span>CCS Advising Desk</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">(02) 8555-0194</span>
+              </div>
+            </div>
+          </article>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let studentType = 'continuing';
+
+      const continuingCourses = [
+        {
+          code: 'CS 301',
+          title: 'Algorithms & Complexity',
+          category: 'core',
+          prereq: 'Passed CS 201',
+          eligible: true,
+          units: 3.0,
+          selectedSection: 0,
+          sections: [
+            { label: 'Sec A • MWF 9:00–10:00 AM', day: 'MWF', time: '9:00 AM', room: 'CCS-304', slots: '12/40' },
+            { label: 'Sec B • TTh 9:00–10:30 AM', day: 'TTh', time: '9:00 AM', room: 'CCS-302', slots: '8/40' }
+          ],
+          enlisted: true
+        },
+        {
+          code: 'CS 302',
+          title: 'Operating Systems',
+          category: 'core',
+          prereq: 'Passed CS 202',
+          eligible: true,
+          units: 3.0,
+          selectedSection: 0,
+          sections: [
+            { label: 'Sec A • TTh 10:30–12:00 PM', day: 'TTh', time: '10:30 AM', room: 'Lab-A1', slots: '18/35' },
+            { label: 'Sec B • MWF 11:00–12:00 PM', day: 'MWF', time: '11:00 AM', room: 'Lab-A2', slots: '5/35' }
+          ],
+          enlisted: true
+        },
+        {
+          code: 'CS 303',
+          title: 'Software Engineering 1',
+          category: 'core',
+          prereq: 'Passed CS 204',
+          eligible: true,
+          units: 3.0,
+          selectedSection: 0,
+          sections: [
+            { label: 'Sec B • MWF 1:00–2:00 PM', day: 'MWF', time: '1:00 PM', room: 'CCS-202', slots: '22/40' }
+          ],
+          enlisted: true
+        },
+        {
+          code: 'CS 304',
+          title: 'Database Management Systems',
+          category: 'core',
+          prereq: 'Passed CS 201',
+          eligible: true,
+          units: 3.0,
+          selectedSection: 0,
+          sections: [
+            { label: 'Sec A • TTh 1:30–3:00 PM', day: 'TTh', time: '1:30 PM', room: 'Lab-B1', slots: '14/35' }
+          ],
+          enlisted: true
+        },
+        {
+          code: 'CS 310',
+          title: 'Intelligent Systems Elective',
+          category: 'core',
+          prereq: 'Passed MATH 201',
+          eligible: true,
+          units: 3.0,
+          selectedSection: 0,
+          sections: [
+            { label: 'Sec A • Sat 9:00–12:00 PM', day: 'Sat', time: '9:00 AM', room: 'CCS-401', slots: '9/30' }
+          ],
+          enlisted: false
+        },
+        {
+          code: 'GE 301',
+          title: 'Technopreneurship',
+          category: 'ge',
+          prereq: 'None',
+          eligible: true,
+          units: 3.0,
+          selectedSection: 0,
+          sections: [
+            { label: 'Sec C • MWF 3:00–4:00 PM', day: 'MWF', time: '3:00 PM', room: 'SB-105', slots: '27/45' }
+          ],
+          enlisted: false
+        },
+        {
+          code: 'CS 401',
+          title: 'Thesis & Capstone 1',
+          category: 'core',
+          prereq: 'Needs CS 303',
+          eligible: false,
+          units: 3.0,
+          selectedSection: 0,
+          sections: [
+            { label: 'Sec A • Sat 1:00–4:00 PM', day: 'Sat', time: '1:00 PM', room: 'CCS-405', slots: '15/25' }
+          ],
+          enlisted: false
+        }
+      ];
+
+      const freshmanCourses = [
+        { code: 'CS 101', title: 'Introduction to Computing', units: 3.0, day: 'MWF', time: '8:00 AM', sched: 'MWF 8:00–9:00 AM', room: 'CCS-301' },
+        { code: 'CS 102', title: 'Computer Programming 1 (Lab)', units: 3.0, day: 'TTh', time: '9:00 AM', sched: 'TTh 9:00–11:30 AM', room: 'Lab-B2' },
+        { code: 'MATH 101', title: 'Discrete Mathematics 1', units: 3.0, day: 'MWF', time: '10:00 AM', sched: 'MWF 10:00–11:00 AM', room: 'SB-204' },
+        { code: 'GE 101', title: 'Purposive Communication', units: 3.0, day: 'TTh', time: '1:00 PM', sched: 'TTh 1:00–2:30 PM', room: 'HB-112' },
+        { code: 'GE 102', title: 'Understanding the Self', units: 3.0, day: 'MWF', time: '1:00 PM', sched: 'MWF 1:00–2:00 PM', room: 'HB-205' },
+        { code: 'NSTP 1', title: 'Civic Welfare Training Service 1', units: 3.0, day: 'Sat', time: '8:00 AM', sched: 'Sat 8:00–11:00 AM', room: 'Field-A' },
+        { code: 'PE 101', title: 'Movement Competency Training', units: 3.0, day: 'TTh', time: '3:00 PM', sched: 'TTh 3:00–4:30 PM', room: 'Gym-1' }
+      ];
+
+      const stepsMeta = {
+        freshman: [
+          { id: 1, short: 'Admissions', full: 'Admissions & Docs' },
+          { id: 2, short: 'Block Section', full: 'Block Section Schedule' },
+          { id: 3, short: 'Assessment', full: 'Assessment & Scholarship' },
+          { id: 4, short: 'Payment', full: 'Payment & Validation' },
+          { id: 5, short: 'Official COR', full: 'Certificate of Registration' },
+          { id: 6, short: 'ID & IT Setup', full: 'Student ID & IT Activation' },
+          { id: 7, short: 'Onboarding', full: 'Post-Enrollment Checklist' }
+        ],
+        continuing: [
+          { id: 1, short: 'Clearance', full: 'Clearance & Grades Check' },
+          { id: 2, short: 'Enlistment', full: 'Course Enlistment' },
+          { id: 3, short: 'Assessment', full: 'Assessment & Scholarship' },
+          { id: 4, short: 'Payment', full: 'Payment & Validation' },
+          { id: 5, short: 'Official COR', full: 'Certificate of Registration' },
+          { id: 6, short: 'ID & IT Setup', full: 'ID Validation & IT Access' },
+          { id: 7, short: 'Checklist', full: 'Post-Enrollment Checklist' }
+        ]
+      };
+
+      function getUnits() {
+        if (studentType === 'freshman') return 21.0;
+        return continuingCourses.filter(c => c.enlisted).reduce((sum, c) => sum + c.units, 0);
+      }
+
+      function renderStepper() {
+        const steps = stepsMeta[studentType];
+        const nav = document.getElementById('stepper-nav');
+        const sideList = document.getElementById('sidebar-step-list');
+        nav.innerHTML = '';
+        sideList.innerHTML = '';
+
+        steps.forEach((s) => {
+          const isCompleted = s.id === 1;
+          const isCurrent = s.id === 2;
+
+          const li = document.createElement('li');
+          li.innerHTML = `
+            <div class="w-full p-2.5 rounded border text-left flex items-center gap-2 ${isCurrent ? 'border-light-primary bg-light-primary text-light-on-primary' : isCompleted ? 'border-light-outline-variant bg-success-container text-on-success-container' : 'border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant'}">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 font-label text-label-sm ${isCurrent ? 'bg-light-on-primary text-light-primary' : isCompleted ? 'bg-on-success-container text-success-container' : 'bg-light-surface-variant text-light-on-surface-variant'}">
+                ${isCompleted ? '✓' : s.id}
+              </span>
+              <span class="font-label text-label-md truncate">${s.short}</span>
+            </div>
+          `;
+          nav.appendChild(li);
+
+          const sideLi = document.createElement('li');
+          sideLi.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded ' + (isCurrent ? 'bg-light-surface-container-low border border-light-primary' : '');
+          const badgeHtml = isCompleted
+            ? '<span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>'
+            : isCurrent
+              ? '<span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">In Progress</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm">Locked</span>';
+          sideLi.innerHTML = `
+            <span class="font-body text-body-md ${isCurrent ? 'font-semibold text-light-primary' : 'text-light-on-surface'} truncate">${s.id}. ${s.full}</span>
+            ${badgeHtml}
+          `;
+          sideList.appendChild(sideLi);
+        });
+      }
+
+      function renderEnlistmentTable() {
+        const query = (document.getElementById('course-search').value || '').toLowerCase();
+        const filter = document.getElementById('course-filter').value;
+        const tbody = document.getElementById('enlistment-tbody');
+        tbody.innerHTML = '';
+
+        continuingCourses
+          .filter((c) => {
+            const matchesQuery = c.code.toLowerCase().includes(query) || c.title.toLowerCase().includes(query);
+            if (!matchesQuery) return false;
+            if (filter === 'enlisted') return c.enlisted;
+            if (filter === 'core') return c.category === 'core';
+            if (filter === 'ge') return c.category === 'ge';
+            return true;
+          })
+          .forEach((c) => {
+            const tr = document.createElement('tr');
+            const prereqBadge = c.eligible
+              ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">${c.prereq}</span>`
+              : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">${c.prereq}</span>`;
+
+            const sectionSelect = `
+              <select class="section-select rounded border border-light-outline-variant bg-light-surface-container-low px-2.5 py-1 font-body text-body-sm text-light-on-surface" ${!c.eligible ? 'disabled' : ''}>
+                ${c.sections.map((sec, idx) => `<option value="${idx}" ${idx === c.selectedSection ? 'selected' : ''}>${sec.label} (${sec.slots})</option>`).join('')}
+              </select>
+            `;
+
+            const actionBtn = !c.eligible
+              ? `<button type="button" disabled class="px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md cursor-not-allowed">Locked</button>`
+              : `<button type="button" class="toggle-course-btn px-3 py-1.5 rounded font-label text-label-md ${c.enlisted ? 'border border-light-outline-variant bg-light-surface-container-low text-light-error hover:bg-light-error-container' : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container'}">${c.enlisted ? 'Drop' : 'Enlist'}</button>`;
+
+            tr.innerHTML = `
+              <td class="px-4 py-3">
+                <div class="font-mono text-mono-sm text-light-primary">${c.code}</div>
+                <div class="font-body text-body-md text-light-on-surface">${c.title}</div>
+              </td>
+              <td class="px-4 py-3">${prereqBadge}</td>
+              <td class="px-4 py-3">${sectionSelect}</td>
+              <td class="px-4 py-3 text-right font-body text-body-md tabular-nums">${c.units.toFixed(1)}</td>
+              <td class="px-4 py-3 text-right">${actionBtn}</td>
+            `;
+
+            const sel = tr.querySelector('.section-select');
+            if (sel) {
+              sel.addEventListener('change', (e) => {
+                c.selectedSection = Number(e.target.value);
+                renderTimetable();
+              });
+            }
+
+            const btn = tr.querySelector('.toggle-course-btn');
+            if (btn) {
+              btn.addEventListener('click', () => {
+                c.enlisted = !c.enlisted;
+                renderEnlistmentTable();
+                renderTimetable();
+                updateSummary();
+              });
+            }
+
+            tbody.appendChild(tr);
+          });
+      }
+
+      function renderFreshmanTable() {
+        const tbody = document.getElementById('freshman-block-tbody');
+        tbody.innerHTML = '';
+        freshmanCourses.forEach((c) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">${c.code}</td>
+            <td class="px-4 py-3 font-body text-body-md text-light-on-surface">${c.title}</td>
+            <td class="px-4 py-3 font-body text-body-md text-right tabular-nums">${c.units.toFixed(1)}</td>
+            <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant">${c.sched}</td>
+            <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant">${c.room}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderTimetable() {
+        const container = document.getElementById('weekly-timetable');
+        const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const activeItems = studentType === 'freshman'
+          ? freshmanCourses.map(c => ({ code: c.code, title: c.title, day: c.day, time: c.time, room: c.room }))
+          : continuingCourses.filter(c => c.enlisted).map(c => {
+              const sec = c.sections[c.selectedSection] || c.sections[0];
+              return { code: c.code, title: c.title, day: sec.day, time: sec.time, room: sec.room };
+            });
+
+        const units = getUnits();
+        document.getElementById('timetable-units-pill').textContent = units.toFixed(1) + ' Units';
+        container.innerHTML = '';
+
+        days.forEach((d) => {
+          const col = document.createElement('div');
+          col.className = 'rounded border border-light-outline-variant bg-light-surface-container-low p-2.5 flex flex-col gap-2 min-h-[160px]';
+          const matches = activeItems.filter(c => {
+            if (d === 'Mon' || d === 'Wed' || d === 'Fri') return c.day === 'MWF';
+            if (d === 'Tue' || d === 'Thu') return c.day === 'TTh';
+            return c.day === 'Sat';
+          });
+          col.innerHTML = `<div class="font-label text-label-md text-light-on-surface-variant pb-1.5 border-b border-light-outline-variant">${d}</div>`;
+          if (matches.length === 0) {
+            col.innerHTML += `<div class="font-body text-body-sm text-light-on-surface-variant py-4 text-center">No classes</div>`;
+          } else {
+            matches.forEach(m => {
+              const chip = document.createElement('div');
+              chip.className = 'p-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-0.5';
+              chip.innerHTML = `
+                <div class="font-mono text-mono-sm text-light-primary">${m.code}</div>
+                <div class="font-label text-label-sm text-light-on-surface truncate">${m.title}</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant tabular-nums">${m.time} • ${m.room}</div>
+              `;
+              col.appendChild(chip);
+            });
+          }
+          container.appendChild(col);
+        });
+      }
+
+      function updateSummary() {
+        const units = getUnits();
+        const total = units * 1500 + 4850 + 6500;
+        document.getElementById('sidebar-units').textContent = units.toFixed(1);
+        document.getElementById('sidebar-balance').textContent = '₱' + total.toLocaleString('en-US');
+        document.getElementById('header-unit-counter').textContent = units.toFixed(1) + ' / 24.0 Units';
+      }
+
+      function setStudentType(type) {
+        studentType = type;
+        const isFreshman = type === 'freshman';
+
+        document.getElementById('btn-mode-freshman').className = isFreshman
+          ? 'px-3.5 py-1.5 rounded-sm font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change'
+          : 'px-3.5 py-1.5 rounded-sm font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+
+        document.getElementById('btn-mode-continuing').className = !isFreshman
+          ? 'px-3.5 py-1.5 rounded-sm font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change'
+          : 'px-3.5 py-1.5 rounded-sm font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+
+        document.getElementById('profile-id').textContent = isFreshman ? '2026-04182' : '2024-01947';
+        document.getElementById('profile-meta').textContent = isFreshman
+          ? 'BS Computer Science • 1st Year (Incoming)'
+          : 'BS Computer Science • 3rd Year (Continuing)';
+        document.getElementById('adviser-note').textContent = isFreshman
+          ? 'Block Adviser: Prof. Marco Reyes (CCS) • Pre-Assigned Block: BSCS-1A'
+          : 'Faculty Adviser: Dr. Elena Santos (CCS) • Allowed Load: 12.0–24.0 Units • Curriculum: BSCS 2024';
+
+        document.getElementById('continuing-enlistment-view').classList.toggle('hidden', isFreshman);
+        document.getElementById('continuing-enlistment-view').classList.toggle('flex', !isFreshman);
+        document.getElementById('freshman-block-view').classList.toggle('hidden', !isFreshman);
+        document.getElementById('freshman-block-view').classList.toggle('flex', isFreshman);
+
+        renderStepper();
+        renderTimetable();
+        updateSummary();
+      }
+
+      document.getElementById('btn-mode-freshman').addEventListener('click', () => setStudentType('freshman'));
+      document.getElementById('btn-mode-continuing').addEventListener('click', () => setStudentType('continuing'));
+      document.getElementById('course-search').addEventListener('input', renderEnlistmentTable);
+      document.getElementById('course-filter').addEventListener('change', renderEnlistmentTable);
+      document.getElementById('notif-btn').addEventListener('click', () => {
+        document.getElementById('notif-panel').classList.toggle('hidden');
+      });
+
+      renderFreshmanTable();
+      renderEnlistmentTable();
+      setStudentType('continuing');
+    })();
+  </script>
+
+
+</body></html>

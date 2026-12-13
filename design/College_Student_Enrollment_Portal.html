@@ -1,0 +1,1341 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veritas University — Student Enrollment Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6293d5fcefd0937e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#057A55',
+        'on-success': '#FFFFFF',
+        'success-container': '#DEF7EC',
+        'on-success-container': '#03543F',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'light-primary': '#002046',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B365D',
+        'light-on-primary-container': '#D6E3FF',
+        'light-secondary': '#006C53',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#95F1D0',
+        'light-on-secondary-container': '#00513E',
+        'light-tertiary': '#9B4500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCA',
+        'light-on-tertiary-container': '#532200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9FD',
+        'light-on-background': '#1A1B1E',
+        'light-surface': '#FAF9FD',
+        'light-surface-dim': '#DAD9DD',
+        'light-surface-bright': '#FAF9FD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F7',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-surface-container-highest': '#E3E2E6',
+        'light-on-surface': '#1A1B1E',
+        'light-surface-variant': '#E0E2EC',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2F3033',
+        'light-inverse-on-surface': '#F1F0F4',
+        'light-inverse-primary': '#AEC7F7',
+        'dark-primary': '#AEC7F7',
+        'dark-on-primary': '#143057',
+        'dark-primary-container': '#1B365D',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#7CD8B8',
+        'dark-on-secondary': '#00382A',
+        'dark-secondary-container': '#007459',
+        'dark-on-secondary-container': '#9AF6D5',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#5C2600',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1B1E',
+        'dark-surface-container': '#1E2022',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E2E6',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E3E2E6',
+        'dark-inverse-on-surface': '#2F3033',
+        'dark-inverse-primary': '#465F88',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Libre Franklin"', 'sans-serif'],
+        'headline': ['"Libre Franklin"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&amp;family=Source+Sans+3:wght@400;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen">
+
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <!-- Brand & Term Selector -->
+        <div class="flex items-center gap-4 min-w-0">
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">school</span>
+            </div>
+            <div class="hidden sm:block">
+              <div class="font-headline text-title-md text-light-primary leading-tight">Veritas University</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant">Student Enrollment Portal</div>
+            </div>
+          </div>
+
+          <div class="h-6 w-px bg-light-outline-variant hidden md:block"></div>
+
+          <div class="hidden md:flex items-center gap-2">
+            <label for="term-select" class="sr-only">Academic Term</label>
+            <select id="term-select" class="rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="2026-1" selected>1st Semester, AY 2026–2027</option>
+              <option value="2026-2">2nd Semester, AY 2026–2027 (Preview)</option>
+              <option value="2025-S">Midyear Term, AY 2025–2026</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Right Controls: Notifications & Student Profile -->
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <button id="notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-error text-light-on-error tabular-nums">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">2</span>
+              </span>
+            </button>
+            <!-- Notification Dropdown -->
+            <div id="notif-panel" class="hidden absolute right-0 mt-2 w-80 rounded-md border border-light-outline-variant bg-light-surface-container-lowest shadow-lg p-4 z-40">
+              <div class="flex items-center justify-between pb-2 mb-2 border-b border-light-outline-variant">
+                <span class="font-label text-label-lg text-light-on-surface">Registrar Notices</span>
+                <span class="font-label text-label-sm text-light-primary">2 Unread</span>
+              </div>
+              <div class="flex flex-col gap-3">
+                <div class="p-2.5 rounded bg-light-surface-container-low">
+                  <div class="font-label text-label-md text-light-on-surface">Enrollment Window Open</div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Complete assessment and validation before Aug 14, 2026 to avoid late fees.</p>
+                </div>
+                <div class="p-2.5 rounded bg-light-surface-container-low">
+                  <div class="font-label text-label-md text-light-on-surface">Scholarship Grants Ready</div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">UniFAST and CHED deductions are now auto-applied in Step 3.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Student Profile Badge -->
+          <div class="flex items-center gap-3 pl-3 border-l border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwUEfKma67uTQW_b0nZc1NjpXWpGZYQ6mYYpYnYo99U6pyeqk3daFkrtS0zc2MDHy9_PODubNq_VOj33vVmo4rytihNmUdDjMkBPXmwc-8dzfnJowcbVR1IMnvmjK3liL7DD1I7EHSMwfYsWUR8wLOhrf4ButgqpX2aKY2PwA32MLVAChgrKH0u277IWQkNtaT0clqbqT61ETVRNKC1gtdnlCAeRpsR-H-b26jAHiOTO2FZYe7BWeOEQ" alt="Student portrait" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="c416eeef7feaf4f4===../../images/student_avatar.jpg">
+            <div class="hidden sm:block text-left">
+              <div class="flex items-center gap-2">
+                <span id="profile-name" class="font-label text-label-lg text-light-on-surface">Camille Mendoza</span>
+                <span id="profile-id" class="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-light-surface-container-low text-light-primary tabular-nums">2026-04182</span>
+              </div>
+              <div id="profile-meta" class="font-body text-body-sm text-light-on-surface-variant">BS Computer Science • 1st Year (Incoming)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Subheader: Student Type Switcher & Horizontal Stepper -->
+    <section class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col gap-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface">Enrollment Dashboard</h1>
+            <p id="flow-subtitle" class="font-body text-body-md text-light-on-surface-variant">
+              Follow each step below to finalize your 1st-Time Incoming Freshman registration.
+            </p>
+          </div>
+
+          <!-- Student Type Toggle / View Switcher -->
+          <div class="inline-flex p-1 rounded border border-light-outline-variant bg-light-surface-container-low self-start md:self-auto" role="group" aria-label="Student type switcher">
+            <button id="btn-mode-freshman" type="button" class="px-3.5 py-1.5 rounded-sm font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change">
+              1st-Time Freshman
+            </button>
+            <button id="btn-mode-continuing" type="button" class="px-3.5 py-1.5 rounded-sm font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              Continuing Student
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal 7-Step Progress Tracker -->
+        <nav aria-label="Enrollment steps" class="overflow-x-auto pb-1">
+          <ol id="stepper-nav" class="grid grid-cols-7 min-w-[780px] gap-2">
+            <!-- Populated by JS for clean, consistent state -->
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace (70% Left / 30% Right) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT COLUMN (70% -> 8 cols) -->
+        <div class="lg:col-span-8 flex flex-col gap-6">
+
+          <!-- STEP 1: Admissions / Clearance Check -->
+          <section id="step-panel-1" class="step-panel flex flex-col gap-6">
+            <!-- Freshman Step 1 -->
+            <div id="freshman-step-1" class="flex flex-col gap-6">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-4">
+                <header class="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Notice of Admission Confirmation</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Office of Admissions &amp; Scholarships • Ref #NOA-2026-8841</p>
+                  </div>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Confirmed</span>
+                  </span>
+                </header>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded bg-light-surface-container-low">
+                  <div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant">Admitted Program</div>
+                    <div class="font-title text-title-md text-light-on-surface">BS Computer Science</div>
+                  </div>
+                  <div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant">Campus &amp; College</div>
+                    <div class="font-title text-title-md text-light-on-surface">Main Campus • CCS</div>
+                  </div>
+                  <div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant">Entrance Status</div>
+                    <div class="font-title text-title-md text-on-success-container">Qualified (Regular)</div>
+                  </div>
+                </div>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-5">
+                <header class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Freshman Admission Requirements</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Upload clear PDF or JPG scans (max 5 MB per file) for registrar verification.</p>
+                  </div>
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Medical: Pending Review</span>
+                  </span>
+                </header>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <!-- Dropzone 1 -->
+                  <div class="rounded border border-dashed border-light-outline-variant bg-light-surface-container-low p-4 flex flex-col gap-3">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="font-label text-label-lg text-light-on-surface">Form 138 (SHS Report Card)</div>
+                        <div class="font-body text-body-sm text-light-on-surface-variant">Signed by School Principal</div>
+                      </div>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Uploaded</span>
+                    </div>
+                    <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant bg-light-surface-container-lowest px-3 py-2 rounded border border-light-outline-variant">
+                      <span class="truncate font-mono text-mono-sm">Form138_Mendoza_C.pdf</span>
+                      <button type="button" class="doc-reupload font-label text-label-md text-light-primary hover:underline shrink-0 ml-2">Replace</button>
+                    </div>
+                  </div>
+
+                  <!-- Dropzone 2 -->
+                  <div class="rounded border border-dashed border-light-outline-variant bg-light-surface-container-low p-4 flex flex-col gap-3">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="font-label text-label-lg text-light-on-surface">PSA Birth Certificate</div>
+                        <div class="font-body text-body-sm text-light-on-surface-variant">Official security paper copy</div>
+                      </div>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Uploaded</span>
+                    </div>
+                    <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant bg-light-surface-container-lowest px-3 py-2 rounded border border-light-outline-variant">
+                      <span class="truncate font-mono text-mono-sm">PSA_BirthCert_2026.pdf</span>
+                      <button type="button" class="doc-reupload font-label text-label-md text-light-primary hover:underline shrink-0 ml-2">Replace</button>
+                    </div>
+                  </div>
+
+                  <!-- Dropzone 3 -->
+                  <div class="rounded border border-dashed border-light-outline-variant bg-light-surface-container-low p-4 flex flex-col gap-3">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="font-label text-label-lg text-light-on-surface">Certificate of Good Moral</div>
+                        <div class="font-body text-body-sm text-light-on-surface-variant">Issued within last 6 months</div>
+                      </div>
+                      <span id="gmc-status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Required</span>
+                    </div>
+                    <button id="btn-upload-gmc" type="button" class="w-full py-2.5 px-3 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-md text-light-primary inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+                      <span>Select File to Upload</span>
+                    </button>
+                  </div>
+
+                  <!-- Dropzone 4 -->
+                  <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-4 flex flex-col gap-3">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="font-label text-label-lg text-light-on-surface">Medical &amp; Dental Clearance</div>
+                        <div class="font-body text-body-sm text-light-on-surface-variant">University Health Services</div>
+                      </div>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending Review</span>
+                    </div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">
+                      Chest X-ray &amp; CBC submitted Aug 02. Clinic validation completes within 24 hours; you may proceed to advising.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Continuing Step 1 -->
+            <div id="continuing-step-1" class="hidden flex-col gap-6">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-4">
+                <header class="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Previous Term Grade &amp; Prerequisite Check</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2nd Semester, AY 2025–2026 • Academic Standing Summary</p>
+                  </div>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Eligible to Enlist</span>
+                  </span>
+                </header>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded bg-light-surface-container-low">
+                  <div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant">Term GPA</div>
+                    <div class="font-headline text-headline-md text-light-primary tabular-nums">1.45</div>
+                  </div>
+                  <div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant">Academic Standing</div>
+                    <div class="font-title text-title-md text-on-success-container">Good Standing (Dean&#39;s List)</div>
+                  </div>
+                  <div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant">Max Allowed Load</div>
+                    <div class="font-title text-title-md text-light-on-surface tabular-nums">24.0 Units</div>
+                  </div>
+                </div>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-4">
+                <header>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Departmental Clearance Checklist</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">All campus holds must be cleared prior to course enlistment.</p>
+                </header>
+                <div class="divide-y divide-light-outline-variant border border-light-outline-variant rounded">
+                  <div class="p-4 flex items-center justify-between gap-4">
+                    <div>
+                      <div class="font-title text-title-md text-light-on-surface">University Library</div>
+                      <div class="font-body text-body-sm text-light-on-surface-variant">No unreturned books or overdue fines</div>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                      <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+                      Cleared
+                    </span>
+                  </div>
+                  <div class="p-4 flex items-center justify-between gap-4">
+                    <div>
+                      <div class="font-title text-title-md text-light-on-surface">Accounting &amp; Student Accounts</div>
+                      <div class="font-body text-body-sm text-light-on-surface-variant">Zero prior-term balance</div>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                      <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+                      Cleared
+                    </span>
+                  </div>
+                  <div class="p-4 flex items-center justify-between gap-4">
+                    <div>
+                      <div class="font-title text-title-md text-light-on-surface">CCS Laboratory &amp; Equipment</div>
+                      <div class="font-body text-body-sm text-light-on-surface-variant">Hardware kits &amp; locker accountability settled</div>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                      <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+                      Cleared
+                    </span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- STEP 2: Advising & Enlistment -->
+          <section id="step-panel-2" class="step-panel hidden flex-col gap-6">
+            <!-- Freshman Block Section Viewer -->
+            <div id="freshman-step-2" class="flex flex-col gap-6">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-4">
+                <header class="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Pre-Assigned Block Section: BSCS-1A</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">First-year block schedules are curated by the College of Computer Studies.</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums">
+                    21.0 Units Assigned
+                  </span>
+                </header>
+
+                <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="overflow-x-auto rounded border border-light-outline-variant">
+                  <table class="w-full text-left border-collapse">
+                    <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                      <tr>
+                        <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Code</span></th>
+                        <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Course Title</span></th>
+                        <th scope="col" class="px-4 py-3 text-light-on-surface-variant text-right"><span data-design-text-token="label-md" class="font-label text-label-md">Units</span></th>
+                        <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Schedule</span></th>
+                        <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Room</span></th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-light-outline-variant">
+                      <tr>
+                        <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">CS 101</td>
+                        <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Introduction to Computing</td>
+                        <td class="px-4 py-3 font-body text-body-md text-right tabular-nums">3.0</td>
+                        <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant">MWF 8:00–9:00 AM</td>
+                        <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant">CCS-301</td>
+                      </tr>
+                      <tr>
+                        <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">CS 102</td>
+                        <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Computer Programming 1 (Lab)</td>
+                        <td class="px-4 py-3 font-body text-body-md text-right tabular-nums">3.0</td>
+                        <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant">TTh 9:00–11:30 AM</td>
+                        <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant">Lab-B2</td>
+                      </tr>
+                      <tr>
+                        <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">MATH 101</td>
+                        <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Discrete Mathematics 1</td>
+                        <td class="px-4 py-3 font-body text-body-md text-right tabular-nums">3.0</td>
+                        <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant">MWF 10:00–11:00 AM</td>
+                        <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant">SB-204</td>
+                      </tr>
+                      <tr>
+                        <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">GE 101</td>
+                        <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Purposive Communication</td>
+                        <td class="px-4 py-3 font-body text-body-md text-right tabular-nums">3.0</td>
+                        <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant">TTh 1:00–2:30 PM</td>
+                        <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant">HB-112</td>
+                      </tr>
+                      <tr>
+                        <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">GE 102</td>
+                        <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Understanding the Self</td>
+                        <td class="px-4 py-3 font-body text-body-md text-right tabular-nums">3.0</td>
+                        <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant">MWF 1:00–2:00 PM</td>
+                        <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant">HB-205</td>
+                      </tr>
+                      <tr>
+                        <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">NSTP 1</td>
+                        <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Civic Welfare Training Service 1</td>
+                        <td class="px-4 py-3 font-body text-body-md text-right tabular-nums">3.0</td>
+                        <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant">Sat 8:00–11:00 AM</td>
+                        <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant">Field-A</td>
+                      </tr>
+                      <tr>
+                        <td class="px-4 py-3 font-mono text-mono-sm text-light-primary">PE 101</td>
+                        <td class="px-4 py-3 font-body text-body-md text-light-on-surface">Movement Competency Training</td>
+                        <td class="px-4 py-3 font-body text-body-md text-right tabular-nums">3.0</td>
+                        <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant">TTh 3:00–4:30 PM</td>
+                        <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant">Gym-1</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+
+            <!-- Continuing Interactive Course Enlistment & Weekly Visual Timetable -->
+            <div id="continuing-step-2" class="hidden flex-col gap-6">
+              <article data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+                <div class="p-5 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <h2 class="font-headline text-headline-sm text-light-on-surface">Interactive Course Enlistment</h2>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Select sections for 3rd Year BSCS courses. Your timetable and tuition update automatically.</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="relative">
+                      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant text-title-md" aria-hidden="true">search</span>
+                      <input id="course-search" type="search" placeholder="Search code or title..." class="pl-9 pr-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                      <tr>
+                        <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Course</th>
+                        <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Prerequisite</th>
+                        <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Section &amp; Schedule</th>
+                        <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant text-right">Units</th>
+                        <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="enlistment-tbody" class="divide-y divide-light-outline-variant">
+                      <!-- Rendered by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+
+              <!-- Weekly Visual Timetable Preview -->
+              <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-4">
+                <header class="flex items-center justify-between gap-4">
+                  <div>
+                    <h3 class="font-headline text-headline-sm text-light-on-surface">Weekly Visual Timetable Preview</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Live conflict-free preview of your enlisted sections</p>
+                  </div>
+                  <span id="timetable-units-pill" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums">12.0 Units</span>
+                </header>
+                <div id="weekly-timetable" class="grid grid-cols-2 sm:grid-cols-6 gap-3">
+                  <!-- Rendered by JS -->
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- STEP 3: Assessment & Scholarship -->
+          <section id="step-panel-3" class="step-panel hidden flex-col gap-6">
+            <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-5">
+              <header>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Itemized Tuition &amp; Fee Assessment</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Calculated from your current enlisted unit load for 1st Semester, AY 2026–2027.</p>
+              </header>
+
+              <div class="overflow-x-auto rounded border border-light-outline-variant">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Fee Category</th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Details</th>
+                      <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant text-right">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant tabular-nums">
+                    <tr>
+                      <td class="px-4 py-3 font-title text-title-md text-light-on-surface">Tuition Fee</td>
+                      <td id="fee-tuition-desc" class="px-4 py-3 font-body text-body-md text-light-on-surface-variant">21.0 Units × ₱1,500.00 / unit</td>
+                      <td id="fee-tuition-amt" class="px-4 py-3 font-mono text-mono-md text-right text-light-on-surface">₱31,500.00</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 font-title text-title-md text-light-on-surface">Computer &amp; Science Laboratory</td>
+                      <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant">Workstation access &amp; software licenses</td>
+                      <td class="px-4 py-3 font-mono text-mono-md text-right text-light-on-surface">₱4,850.00</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 font-title text-title-md text-light-on-surface">Miscellaneous &amp; Student Services</td>
+                      <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant">Library, Medical, Athletics, Student Council, IT</td>
+                      <td class="px-4 py-3 font-mono text-mono-md text-right text-light-on-surface">₱6,500.00</td>
+                    </tr>
+                    <tr class="bg-light-surface-container-low">
+                      <td colspan="2" class="px-4 py-3 font-label text-label-lg text-light-on-surface">Gross Assessed Fees</td>
+                      <td id="fee-gross-amt" class="px-4 py-3 font-mono text-mono-md text-right font-semibold text-light-on-surface">₱42,850.00</td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" class="px-4 py-3 font-label text-label-lg text-on-success-container">Scholarship &amp; Grant Deductions</td>
+                      <td id="fee-discount-amt" class="px-4 py-3 font-mono text-mono-md text-right text-on-success-container">- ₱0.00</td>
+                    </tr>
+                    <tr class="bg-light-surface-container-low border-t-2 border-light-primary">
+                      <td colspan="2" class="px-4 py-3.5 font-headline text-headline-sm text-light-primary">Net Assessed Balance</td>
+                      <td id="fee-net-amt" class="px-4 py-3.5 font-mono text-title-md text-right font-semibold text-light-primary">₱42,850.00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- Scholarships & Grants -->
+            <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-4">
+              <header class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface">Scholarships &amp; Financial Grants</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Toggle applicable grants to preview auto-deducted amounts or upload a Scholarship Notice of Award.</p>
+                </div>
+              </header>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label class="p-4 rounded border border-light-outline-variant bg-light-surface-container-low flex items-start gap-3 cursor-pointer hover:border-light-primary transition-colors duration-state-change">
+                  <input type="checkbox" class="scholarship-cb mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary" data-amount="31500" data-name="UniFAST Free Tuition">
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-title text-title-md text-light-on-surface">UniFAST Free Tuition</span>
+                      <span class="font-mono text-mono-sm text-on-success-container tabular-nums">-100% Tuition</span>
+                    </div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Covers full base tuition under RA 10931.</p>
+                  </div>
+                </label>
+
+                <label class="p-4 rounded border border-light-outline-variant bg-light-surface-container-low flex items-start gap-3 cursor-pointer hover:border-light-primary transition-colors duration-state-change">
+                  <input type="checkbox" class="scholarship-cb mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary" data-amount="10000" data-name="CHED Merit Scholarship">
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-title text-title-md text-light-on-surface">CHED Merit Scholarship</span>
+                      <span class="font-mono text-mono-sm text-on-success-container tabular-nums">-₱10,000.00</span>
+                    </div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Partial tuition &amp; miscellaneous subsidy.</p>
+                  </div>
+                </label>
+
+                <label class="p-4 rounded border border-light-outline-variant bg-light-surface-container-low flex items-start gap-3 cursor-pointer hover:border-light-primary transition-colors duration-state-change">
+                  <input type="checkbox" class="scholarship-cb mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary" data-amount="20000" data-name="DOST-SEI Scholarship">
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-title text-title-md text-light-on-surface">DOST-SEI S&amp;T Grant</span>
+                      <span class="font-mono text-mono-sm text-on-success-container tabular-nums">-₱20,000.00</span>
+                    </div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Priority STEM tuition &amp; lab grant.</p>
+                  </div>
+                </label>
+
+                <div class="p-4 rounded border border-dashed border-light-outline-variant bg-light-surface-container-lowest flex flex-col justify-between gap-2">
+                  <div>
+                    <div class="font-title text-title-md text-light-on-surface">Upload Scholarship Voucher</div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">For institutional or LGU educational assistance</p>
+                  </div>
+                  <button type="button" id="btn-upload-scholar" class="self-start px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary font-label text-label-md text-light-primary inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+                    <span>Attach Voucher PDF</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- STEP 4: Payment & Validation -->
+          <section id="step-panel-4" class="step-panel hidden flex-col gap-6">
+            <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-5">
+              <header>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Select Payment Plan</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Choose how you would like to settle your net assessed balance.</p>
+              </header>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <button type="button" id="plan-full" class="payment-plan-card text-left rounded-md border-2 border-light-primary bg-light-surface-container-lowest p-5 flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2 w-full">
+                    <span class="font-title text-title-md text-light-primary">Full Payment Plan</span>
+                    <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">radio_button_checked</span>
+                  </div>
+                  <div id="plan-full-amount" class="font-headline text-headline-md text-light-on-surface tabular-nums">₱42,850.00</div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Settle 100% upfront with zero installment surcharge.</p>
+                </button>
+
+                <button type="button" id="plan-installment" class="payment-plan-card text-left rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-2 hover:border-light-primary">
+                  <div class="flex items-center justify-between gap-2 w-full">
+                    <span class="font-title text-title-md text-light-on-surface">Installment Plan (40% Downpayment)</span>
+                    <span class="material-symbols-outlined text-light-outline text-title-md" aria-hidden="true">radio_button_unchecked</span>
+                  </div>
+                  <div id="plan-inst-amount" class="font-headline text-headline-md text-light-on-surface tabular-nums">₱17,140.00 due now</div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Remaining 60% split across Prelims, Midterms, and Finals.</p>
+                </button>
+              </div>
+
+              <!-- Online Payment Gateways -->
+              <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+                <div class="font-label text-label-lg text-light-on-surface">Pay Instantly via Online Gateway</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <button type="button" class="gateway-btn p-3 rounded border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary flex items-center justify-center gap-2 font-label text-label-lg text-light-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+                    <span>GCash / Maya QR</span>
+                  </button>
+                  <button type="button" class="gateway-btn p-3 rounded border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary flex items-center justify-center gap-2 font-label text-label-lg text-light-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+                    <span>PESONet / InstaPay</span>
+                  </button>
+                  <button type="button" class="gateway-btn p-3 rounded border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary flex items-center justify-center gap-2 font-label text-label-lg text-light-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">credit_card</span>
+                    <span>Credit / Debit Card</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Proof of Payment & OR Verification -->
+            <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-4">
+              <header class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface">Proof of Payment &amp; OR Verification</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">For bank deposits or over-the-counter payments, upload your validated deposit slip.</p>
+                </div>
+                <span id="or-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">schedule</span>
+                  <span>Awaiting Receipt</span>
+                </span>
+              </header>
+              <div class="rounded border border-dashed border-light-outline-variant bg-light-surface-container-low p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-headline-lg text-light-primary" aria-hidden="true">receipt_long</span>
+                  <div>
+                    <div id="or-filename" class="font-title text-title-md text-light-on-surface">No deposit slip uploaded yet</div>
+                    <div class="font-body text-body-sm text-light-on-surface-variant">Accepted formats: PNG, JPG, PDF • Official Receipt issued upon cashier match</div>
+                  </div>
+                </div>
+                <button id="btn-upload-or" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg inline-flex items-center gap-2 shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+                  <span>Upload Proof of Payment</span>
+                </button>
+              </div>
+            </article>
+          </section>
+
+          <!-- STEP 5: Certificate of Registration (COR) -->
+          <section id="step-panel-5" class="step-panel hidden flex-col gap-6">
+            <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-6">
+              <header class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-light-outline-variant">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified</span>
+                  </div>
+                  <div>
+                    <h2 class="font-headline text-headline-sm text-light-on-surface">Official Certificate of Registration (COR)</h2>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">1st Semester, AY 2026–2027 • OR #VU-2026-99412</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md border border-on-success-container">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+                    OFFICIALLY ENROLLED
+                  </span>
+                </div>
+              </header>
+
+              <!-- Official Document Preview -->
+              <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-5 flex flex-col gap-4">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-4 border-b border-light-outline-variant">
+                  <div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant">Student Name</div>
+                    <div class="font-title text-title-md text-light-on-surface">Mendoza, Camille R.</div>
+                  </div>
+                  <div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant">Student Number</div>
+                    <div id="cor-student-id" class="font-mono text-mono-md text-light-primary tabular-nums">2026-04182</div>
+                  </div>
+                  <div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant">Degree Program</div>
+                    <div class="font-title text-title-md text-light-on-surface">BS Computer Science</div>
+                  </div>
+                  <div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant">Total Load</div>
+                    <div id="cor-total-units" class="font-mono text-mono-md text-light-on-surface tabular-nums">21.0 Units</div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                  <div class="flex items-center gap-4">
+                    <!-- Verified QR Code SVG -->
+                    <div class="p-2 rounded bg-light-surface-container-lowest border border-light-outline-variant shrink-0" aria-label="Verified COR QR Code">
+                      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-light-primary">
+                        <rect x="2" y="2" width="7" height="7" stroke="currentColor" stroke-width="2"></rect>
+                        <rect x="4" y="4" width="3" height="3" fill="currentColor"></rect>
+                        <rect x="15" y="2" width="7" height="7" stroke="currentColor" stroke-width="2"></rect>
+                        <rect x="17" y="4" width="3" height="3" fill="currentColor"></rect>
+                        <rect x="2" y="15" width="7" height="7" stroke="currentColor" stroke-width="2"></rect>
+                        <rect x="4" y="17" width="3" height="3" fill="currentColor"></rect>
+                        <rect x="11" y="11" width="3" height="3" fill="currentColor"></rect>
+                        <rect x="15" y="15" width="3" height="3" fill="currentColor"></rect>
+                        <rect x="19" y="19" width="3" height="3" fill="currentColor"></rect>
+                        <rect x="15" y="19" width="2" height="3" fill="currentColor"></rect>
+                        <rect x="19" y="15" width="3" height="2" fill="currentColor"></rect>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="font-label text-label-lg text-light-on-surface">Digital Registrar Verification</div>
+                      <p class="font-body text-body-sm text-light-on-surface-variant">Scan QR code to verify authenticity against the Veritas University Registrar Registry.</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="btn-download-cor" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                      <span>Download Official COR (PDF)</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- STEP 6: Student ID & IT Activation -->
+          <section id="step-panel-6" class="step-panel hidden flex-col gap-6">
+            <!-- Digital Student ID Card -->
+            <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-4">
+              <header class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-light-on-surface">Digital Student ID Card</h2>
+                  <p id="id-card-subtitle" class="font-body text-body-sm text-light-on-surface-variant">Upload or update your official campus ID portrait.</p>
+                </div>
+                <span id="id-validation-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+                  <span>Validated: 1st Sem AY 2026–2027</span>
+                </span>
+              </header>
+
+              <div class="flex flex-col md:flex-row items-center gap-6">
+                <!-- ID Card Visual -->
+                <div class="w-full max-w-sm rounded-md bg-light-primary text-light-on-primary p-5 flex flex-col gap-4 shadow-md">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+                      <span class="font-headline text-label-lg">VERITAS UNIVERSITY</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm">AY 26-27</span>
+                  </div>
+                  <div class="flex items-center gap-4">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwUEfKma67uTQW_b0nZc1NjpXWpGZYQ6mYYpYnYo99U6pyeqk3daFkrtS0zc2MDHy9_PODubNq_VOj33vVmo4rytihNmUdDjMkBPXmwc-8dzfnJowcbVR1IMnvmjK3liL7DD1I7EHSMwfYsWUR8wLOhrf4ButgqpX2aKY2PwA32MLVAChgrKH0u277IWQkNtaT0clqbqT61ETVRNKC1gtdnlCAeRpsR-H-b26jAHiOTO2FZYe7BWeOEQ" alt="Student ID portrait" class="w-20 h-20 rounded object-cover border-2 border-light-on-primary shrink-0" data-stitch-original-src="c416eeef7feaf4f4===../../images/student_avatar.jpg">
+                    <div class="min-w-0">
+                      <div class="font-headline text-title-md truncate">Camille R. Mendoza</div>
+                      <div id="id-card-number" class="font-mono text-mono-sm text-light-on-primary-container tabular-nums">ID: 2026-04182</div>
+                      <div class="font-body text-body-sm text-light-on-primary-container">BS Computer Science</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="id-action-area" class="flex-1 flex flex-col gap-3">
+                  <div class="font-title text-title-md text-light-on-surface">ID Card Photo &amp; Sticker Status</div>
+                  <p id="id-action-desc" class="font-body text-body-md text-light-on-surface-variant">
+                    Your digital ID is active for campus gate entry and library borrowing. Physical PVC card pickup begins Aug 18 at the Student Affairs Office.
+                  </p>
+                  <button type="button" id="btn-id-photo" class="self-start inline-flex items-center gap-2 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary font-label text-label-md text-light-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+                    <span>Update ID Photo</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- One-Click IT Activation Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">mail</span>
+                    <span class="it-status px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Ready</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-light-on-surface">Institutional Email</h3>
+                  <p class="font-mono text-mono-sm text-light-on-surface-variant mt-1 break-all">c.mendoza@veritas.edu.ph</p>
+                </div>
+                <button type="button" class="it-activate-btn w-full py-2 px-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md">Activate Email</button>
+              </article>
+
+              <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">cast_for_education</span>
+                    <span class="it-status px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Ready</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-light-on-surface">LMS (Canvas)</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Auto-syncs your enlisted subjects &amp; syllabi.</p>
+                </div>
+                <button type="button" class="it-activate-btn w-full py-2 px-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md">Activate LMS</button>
+              </article>
+
+              <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">wifi</span>
+                    <span class="it-status px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Ready</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-light-on-surface">Campus Wi-Fi</h3>
+                  <p class="font-mono text-mono-sm text-light-on-surface-variant mt-1">SSID: Veritas-Secure</p>
+                </div>
+                <button type="button" class="it-activate-btn w-full py-2 px-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md">Generate Credentials</button>
+              </article>
+            </div>
+          </section>
+
+          <!-- STEP 7: Post-Enrollment Checklist -->
+          <section id="step-panel-7" class="step-panel hidden flex-col gap-6">
+            <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-5">
+              <header>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Post-Enrollment &amp; Onboarding Checklist</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Complete these final preparations before classes begin on August 24, 2026.</p>
+              </header>
+
+              <div class="flex flex-col gap-4">
+                <div class="p-4 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div class="flex items-start gap-3">
+                    <input type="checkbox" class="mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary" checked>
+                    <div>
+                      <div class="font-title text-title-md text-light-on-surface">Freshmen Orientation &amp; Campus Tour RSVP</div>
+                      <div class="font-body text-body-sm text-light-on-surface-variant">Aug 20, 2026 • 9:00 AM – 12:00 PM at University Auditorium</div>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">RSVP Confirmed</span>
+                </div>
+
+                <div class="p-4 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div class="flex items-start gap-3">
+                    <input type="checkbox" class="mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary">
+                    <div>
+                      <div class="font-title text-title-md text-light-on-surface">Uniform &amp; CCS Lab Kit Claiming</div>
+                      <div class="font-body text-body-sm text-light-on-surface-variant">University Bookstore • Claim window: Aug 18–22, 2026 (Present COR)</div>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">Schedule Pickup</span>
+                </div>
+
+                <div class="p-4 rounded border border-light-outline-variant bg-light-surface-container-lowest flex items-start gap-3">
+                  <span class="material-symbols-outlined text-headline-md text-light-primary shrink-0" aria-hidden="true">event_upcoming</span>
+                  <div>
+                    <div class="font-title text-title-md text-light-on-surface">First Day of Classes Reminder — Monday, Aug 24, 2026</div>
+                    <p class="font-body text-body-sm text-light-on-surface-variant mt-1">
+                      Your first class starts at 8:00 AM in Room CCS-301 (CS 101 — Introduction to Computing). Bring your Digital Student ID and printed/mobile COR.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Step Navigation Footer -->
+          <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
+            <button id="btn-prev-step" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-lg disabled:bg-light-surface-container-low disabled:text-light-on-surface-variant disabled:cursor-not-allowed">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg">Previous Step</span>
+            </button>
+
+            <button id="btn-next-step" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+              <span id="next-step-label" data-design-text-token="label-lg">Confirm &amp; Proceed to Advising</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (30% -> 4 cols): Sticky Enrollment Status & Summary Sidebar -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-20 flex flex-col gap-5">
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Enrollment Status &amp; Summary</h2>
+              <span id="sidebar-progress-pct" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-light-surface-container-low text-light-primary tabular-nums">1 / 7</span>
+            </header>
+
+            <!-- Key Metrics -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded bg-light-surface-container-low">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Enrolled Units</div>
+                <div id="sidebar-units" class="font-headline text-headline-md text-light-on-surface tabular-nums">21.0</div>
+              </div>
+              <div class="p-3 rounded bg-light-surface-container-low">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Assessed Balance</div>
+                <div id="sidebar-balance" class="font-headline text-headline-sm text-light-primary tabular-nums">₱42,850</div>
+              </div>
+            </div>
+
+            <!-- Step Status List -->
+            <div class="flex flex-col gap-2">
+              <div class="font-label text-label-md text-light-on-surface-variant">Progress Breakdown</div>
+              <ul id="sidebar-step-list" class="flex flex-col gap-2">
+                <!-- Rendered by JS -->
+              </ul>
+            </div>
+          </article>
+
+          <!-- Quick Help / Registrar Contact -->
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">support_agent</span>
+              <h3 class="font-title text-title-md text-light-on-surface">Registrar &amp; Help Desk</h3>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              Need assistance with document verification, prerequisite overrides, or tuition payment?
+            </p>
+            <div class="flex flex-col gap-2 pt-1">
+              <a href="#registrar-ticket" class="flex items-center justify-between p-2.5 rounded bg-light-surface-container-low hover:bg-light-surface-container text-light-primary font-label text-label-md transition-colors duration-state-change">
+                <span>Submit Registrar Inquiry</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </a>
+              <div class="flex items-center justify-between px-2.5 py-1.5 text-body-sm text-light-on-surface-variant">
+                <span>Hotline (Mon–Fri, 8AM–5PM)</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">(02) 8555-0192</span>
+              </div>
+            </div>
+          </article>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let studentType = 'freshman'; // 'freshman' | 'continuing'
+      let currentStep = 1;
+      let scholarshipTotal = 0;
+      let paymentPlan = 'full';
+
+      const continuingCourses = [
+        { code: 'CS 301', title: 'Algorithms & Complexity', prereq: 'Passed CS 201', units: 3.0, section: 'Sec A (MWF 9:00–10:00 AM)', day: 'MWF', time: '9:00 AM', room: 'CCS-304', enlisted: true },
+        { code: 'CS 302', title: 'Operating Systems', prereq: 'Passed CS 202', units: 3.0, section: 'Sec A (TTh 10:00–11:30 AM)', day: 'TTh', time: '10:00 AM', room: 'Lab-A1', enlisted: true },
+        { code: 'CS 303', title: 'Software Engineering 1', prereq: 'Passed CS 204', units: 3.0, section: 'Sec B (MWF 1:00–2:00 PM)', day: 'MWF', time: '1:00 PM', room: 'CCS-202', enlisted: true },
+        { code: 'CS 304', title: 'Database Management Systems', prereq: 'Passed CS 201', units: 3.0, section: 'Sec A (TTh 1:30–3:00 PM)', day: 'TTh', time: '1:30 PM', room: 'Lab-B1', enlisted: true },
+        { code: 'CS 310', title: 'Intelligent Systems Elective', prereq: 'Passed MATH 201', units: 3.0, section: 'Sec A (Sat 9:00–12:00 PM)', day: 'Sat', time: '9:00 AM', room: 'CCS-401', enlisted: false },
+        { code: 'GE 301', title: 'Technopreneurship', prereq: 'None', units: 3.0, section: 'Sec C (MWF 3:00–4:00 PM)', day: 'MWF', time: '3:00 PM', room: 'SB-105', enlisted: false }
+      ];
+
+      const stepConfigs = {
+        freshman: [
+          { id: 1, short: 'Admissions', full: 'Admissions & Docs', cta: 'Confirm & Proceed to Advising' },
+          { id: 2, short: 'Block Section', full: 'Block Section Schedule', cta: 'Proceed to Fee Assessment' },
+          { id: 3, short: 'Assessment', full: 'Assessment & Scholarship', cta: 'Proceed to Payment' },
+          { id: 4, short: 'Payment', full: 'Payment & Validation', cta: 'View Official COR' },
+          { id: 5, short: 'Official COR', full: 'Certificate of Registration', cta: 'Proceed to Student ID & IT' },
+          { id: 6, short: 'ID & IT Setup', full: 'Student ID & IT Activation', cta: 'Continue to Onboarding' },
+          { id: 7, short: 'Onboarding', full: 'Post-Enrollment Checklist', cta: 'Finish Enrollment' }
+        ],
+        continuing: [
+          { id: 1, short: 'Clearance', full: 'Clearance & Grades Check', cta: 'Proceed to Course Enlistment' },
+          { id: 2, short: 'Enlistment', full: 'Course Enlistment', cta: 'Lock Enlistment & Assess' },
+          { id: 3, short: 'Assessment', full: 'Assessment & Scholarship', cta: 'Proceed to Payment' },
+          { id: 4, short: 'Payment', full: 'Payment & Validation', cta: 'View Official COR' },
+          { id: 5, short: 'Official COR', full: 'Certificate of Registration', cta: 'Proceed to Student ID & IT' },
+          { id: 6, short: 'ID & IT Setup', full: 'ID Validation & IT Access', cta: 'Continue to Checklist' },
+          { id: 7, short: 'Checklist', full: 'Post-Enrollment Checklist', cta: 'Finish Enrollment' }
+        ]
+      };
+
+      function formatCurrency(val) {
+        return '₱' + Math.max(0, val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function getUnits() {
+        if (studentType === 'freshman') return 21.0;
+        return continuingCourses.filter(c => c.enlisted).reduce((acc, c) => acc + c.units, 0);
+      }
+
+      function updateFinancials() {
+        const units = getUnits();
+        const tuition = units * 1500;
+        const lab = 4850;
+        const misc = 6500;
+        const gross = tuition + lab + misc;
+        const net = Math.max(0, gross - scholarshipTotal);
+
+        document.getElementById('fee-tuition-desc').textContent = units.toFixed(1) + ' Units × ₱1,500.00 / unit';
+        document.getElementById('fee-tuition-amt').textContent = formatCurrency(tuition);
+        document.getElementById('fee-gross-amt').textContent = formatCurrency(gross);
+        document.getElementById('fee-discount-amt').textContent = '- ' + formatCurrency(scholarshipTotal);
+        document.getElementById('fee-net-amt').textContent = formatCurrency(net);
+
+        document.getElementById('plan-full-amount').textContent = formatCurrency(net);
+        document.getElementById('plan-inst-amount').textContent = formatCurrency(net * 0.4) + ' due now';
+
+        document.getElementById('sidebar-units').textContent = units.toFixed(1);
+        document.getElementById('sidebar-balance').textContent = '₱' + Math.round(net).toLocaleString('en-US');
+        document.getElementById('cor-total-units').textContent = units.toFixed(1) + ' Units';
+      }
+
+      function renderStepper() {
+        const steps = stepConfigs[studentType];
+        const nav = document.getElementById('stepper-nav');
+        const sideList = document.getElementById('sidebar-step-list');
+        nav.innerHTML = '';
+        sideList.innerHTML = '';
+
+        steps.forEach((s) => {
+          const isCompleted = s.id < currentStep;
+          const isCurrent = s.id === currentStep;
+
+          // Horizontal stepper item
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = [
+            'w-full p-2.5 rounded border text-left flex items-center gap-2 transition-colors duration-state-change',
+            isCurrent
+              ? 'border-light-primary bg-light-primary text-light-on-primary'
+              : isCompleted
+                ? 'border-light-outline-variant bg-success-container text-on-success-container hover:border-light-secondary'
+                : 'border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:border-light-outline'
+          ].join(' ');
+          btn.innerHTML = `
+            <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 font-label text-label-sm ${isCurrent ? 'bg-light-on-primary text-light-primary' : isCompleted ? 'bg-on-success-container text-success-container' : 'bg-light-surface-variant text-light-on-surface-variant'}">
+              ${isCompleted ? '✓' : s.id}
+            </span>
+            <span class="font-label text-label-md truncate">${s.short}</span>
+          `;
+          btn.addEventListener('click', () => goToStep(s.id));
+          li.appendChild(btn);
+          nav.appendChild(li);
+
+          // Sidebar list item
+          const sideLi = document.createElement('li');
+          sideLi.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded ' + (isCurrent ? 'bg-light-surface-container-low border border-light-primary' : '');
+          const badgeHtml = isCompleted
+            ? '<span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>'
+            : isCurrent
+              ? '<span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">In Progress</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm">Locked</span>';
+          sideLi.innerHTML = `
+            <button type="button" class="text-left font-body text-body-md ${isCurrent ? 'font-semibold text-light-primary' : 'text-light-on-surface'} truncate">${s.id}. ${s.full}</button>
+            ${badgeHtml}
+          `;
+          sideLi.querySelector('button').addEventListener('click', () => goToStep(s.id));
+          sideList.appendChild(sideLi);
+        });
+
+        document.getElementById('sidebar-progress-pct').textContent = currentStep + ' / 7';
+        document.getElementById('btn-prev-step').disabled = currentStep === 1;
+        document.getElementById('next-step-label').textContent = steps[currentStep - 1].cta;
+      }
+
+      function renderContinuingEnlistment() {
+        const query = (document.getElementById('course-search').value || '').toLowerCase();
+        const tbody = document.getElementById('enlistment-tbody');
+        tbody.innerHTML = '';
+
+        continuingCourses
+          .filter(c => c.code.toLowerCase().includes(query) || c.title.toLowerCase().includes(query))
+          .forEach((c) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td class="px-4 py-3">
+                <div class="font-mono text-mono-sm text-light-primary">${c.code}</div>
+                <div class="font-body text-body-md text-light-on-surface">${c.title}</div>
+              </td>
+              <td class="px-4 py-3">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">${c.prereq}</span>
+              </td>
+              <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant">${c.section}</td>
+              <td class="px-4 py-3 text-right font-body text-body-md tabular-nums">${c.units.toFixed(1)}</td>
+              <td class="px-4 py-3 text-right">
+                <button type="button" class="toggle-course-btn px-3 py-1.5 rounded font-label text-label-md ${c.enlisted ? 'border border-light-outline-variant bg-light-surface-container-low text-light-error hover:bg-light-error-container' : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container'}">
+                  ${c.enlisted ? 'Drop' : 'Enlist'}
+                </button>
+              </td>
+            `;
+            tr.querySelector('.toggle-course-btn').addEventListener('click', () => {
+              c.enlisted = !c.enlisted;
+              renderContinuingEnlistment();
+              renderTimetable();
+              updateFinancials();
+            });
+            tbody.appendChild(tr);
+          });
+      }
+
+      function renderTimetable() {
+        const container = document.getElementById('weekly-timetable');
+        const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const enlisted = continuingCourses.filter(c => c.enlisted);
+        document.getElementById('timetable-units-pill').textContent = getUnits().toFixed(1) + ' Units';
+
+        container.innerHTML = '';
+        days.forEach((d) => {
+          const col = document.createElement('div');
+          col.className = 'rounded border border-light-outline-variant bg-light-surface-container-low p-2.5 flex flex-col gap-2 min-h-[120px]';
+          const matches = enlisted.filter(c => {
+            if (d === 'Mon' || d === 'Wed' || d === 'Fri') return c.day === 'MWF';
+            if (d === 'Tue' || d === 'Thu') return c.day === 'TTh';
+            return c.day === 'Sat';
+          });
+          col.innerHTML = `<div class="font-label text-label-md text-light-on-surface-variant pb-1 border-b border-light-outline-variant">${d}</div>`;
+          matches.forEach(m => {
+            const chip = document.createElement('div');
+            chip.className = 'p-2 rounded bg-light-surface-container-lowest border border-light-outline-variant';
+            chip.innerHTML = `<div class="font-mono text-mono-sm text-light-primary">${m.code}</div><div class="font-body text-body-sm text-light-on-surface-variant">${m.time} • ${m.room}</div>`;
+            col.appendChild(chip);
+          });
+          container.appendChild(col);
+        });
+      }
+
+      function goToStep(stepNum) {
+        currentStep = Math.max(1, Math.min(7, stepNum));
+        document.querySelectorAll('.step-panel').forEach((el, idx) => {
+          if (idx + 1 === currentStep) {
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+          } else {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+          }
+        });
+        renderStepper();
+      }
+
+      function setStudentType(type) {
+        studentType = type;
+        const isFreshman = type === 'freshman';
+
+        document.getElementById('btn-mode-freshman').className = isFreshman
+          ? 'px-3.5 py-1.5 rounded-sm font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change'
+          : 'px-3.5 py-1.5 rounded-sm font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+
+        document.getElementById('btn-mode-continuing').className = !isFreshman
+          ? 'px-3.5 py-1.5 rounded-sm font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change'
+          : 'px-3.5 py-1.5 rounded-sm font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+
+        // Update profile metadata
+        document.getElementById('profile-id').textContent = isFreshman ? '2026-04182' : '2024-01947';
+        document.getElementById('cor-student-id').textContent = isFreshman ? '2026-04182' : '2024-01947';
+        document.getElementById('id-card-number').textContent = isFreshman ? 'ID: 2026-04182' : 'ID: 2024-01947';
+        document.getElementById('profile-meta').textContent = isFreshman
+          ? 'BS Computer Science • 1st Year (Incoming)'
+          : 'BS Computer Science • 3rd Year (Continuing)';
+        document.getElementById('flow-subtitle').textContent = isFreshman
+          ? 'Follow each step below to finalize your 1st-Time Incoming Freshman registration.'
+          : 'Review your clearances, enlist courses, and validate your 3rd Year registration.';
+
+        // Toggle step 1 & step 2 inner views
+        document.getElementById('freshman-step-1').classList.toggle('hidden', !isFreshman);
+        document.getElementById('freshman-step-1').classList.toggle('flex', isFreshman);
+        document.getElementById('continuing-step-1').classList.toggle('hidden', isFreshman);
+        document.getElementById('continuing-step-1').classList.toggle('flex', !isFreshman);
+
+        document.getElementById('freshman-step-2').classList.toggle('hidden', !isFreshman);
+        document.getElementById('freshman-step-2').classList.toggle('flex', isFreshman);
+        document.getElementById('continuing-step-2').classList.toggle('hidden', isFreshman);
+        document.getElementById('continuing-step-2').classList.toggle('flex', !isFreshman);
+
+        // Step 6 adaptation
+        document.getElementById('id-card-subtitle').textContent = isFreshman
+          ? 'Upload or update your official campus ID portrait.'
+          : 'Digital semester validation sticker applied for AY 2026–2027.';
+        document.getElementById('btn-id-photo').classList.toggle('hidden', !isFreshman);
+
+        renderStepper();
+        updateFinancials();
+      }
+
+      // Wire events
+      document.getElementById('btn-mode-freshman').addEventListener('click', () => setStudentType('freshman'));
+      document.getElementById('btn-mode-continuing').addEventListener('click', () => setStudentType('continuing'));
+      document.getElementById('btn-prev-step').addEventListener('click', () => goToStep(currentStep - 1));
+      document.getElementById('btn-next-step').addEventListener('click', () => goToStep(currentStep + 1));
+      document.getElementById('course-search').addEventListener('input', renderContinuingEnlistment);
+
+      document.getElementById('notif-btn').addEventListener('click', () => {
+        document.getElementById('notif-panel').classList.toggle('hidden');
+      });
+
+      document.getElementById('btn-upload-gmc').addEventListener('click', function () {
+        const badge = document.getElementById('gmc-status');
+        badge.textContent = 'Uploaded';
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+        this.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span><span>GoodMoral_Mendoza.pdf</span>';
+      });
+
+      document.getElementById('btn-upload-or').addEventListener('click', function () {
+        const badge = document.getElementById('or-status-badge');
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md';
+        badge.innerHTML = '<span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span><span>OR Verified (#VU-99412)</span>';
+        document.getElementById('or-filename').textContent = 'BPI_DepositSlip_Aug2026.pdf';
+      });
+
+      document.querySelectorAll('.scholarship-cb').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          scholarshipTotal = Array.from(document.querySelectorAll('.scholarship-cb:checked'))
+            .reduce((sum, el) => sum + Number(el.dataset.amount || 0), 0);
+          updateFinancials();
+        });
+      });
+
+      document.querySelectorAll('.it-activate-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('article');
+          const status = card.querySelector('.it-status');
+          status.textContent = 'Active';
+          status.className = 'it-status px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+          btn.textContent = 'Credentials Active ✓';
+          btn.disabled = true;
+          btn.className = 'it-activate-btn w-full py-2 px-3 rounded bg-success-container text-on-success-container font-label text-label-md cursor-default';
+        });
+      });
+
+      // Initialize
+      renderContinuingEnlistment();
+      renderTimetable();
+      setStudentType('freshman');
+      goToStep(1);
+    })();
+  </script>
+
+
+</body></html>

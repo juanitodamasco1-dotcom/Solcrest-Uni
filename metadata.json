@@ -1,0 +1,6 @@
+{
+  "name": "Veritas University Enrollment Portal",
+  "description": "Guided 7-step college student enrollment portal, course enlistment timetable, fee assessment, COR generator, and registrar CMS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

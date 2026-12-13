@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veritas University — Certificate of Registration (COR)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6293d5fcefd0937e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#057A55',
+        'on-success': '#FFFFFF',
+        'success-container': '#DEF7EC',
+        'on-success-container': '#03543F',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'light-primary': '#002046',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B365D',
+        'light-on-primary-container': '#D6E3FF',
+        'light-secondary': '#006C53',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#95F1D0',
+        'light-on-secondary-container': '#00513E',
+        'light-tertiary': '#9B4500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCA',
+        'light-on-tertiary-container': '#532200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9FD',
+        'light-on-background': '#1A1B1E',
+        'light-surface': '#FAF9FD',
+        'light-surface-dim': '#DAD9DD',
+        'light-surface-bright': '#FAF9FD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F7',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-surface-container-highest': '#E3E2E6',
+        'light-on-surface': '#1A1B1E',
+        'light-surface-variant': '#E0E2EC',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2F3033',
+        'light-inverse-on-surface': '#F1F0F4',
+        'light-inverse-primary': '#AEC7F7',
+        'dark-primary': '#AEC7F7',
+        'dark-on-primary': '#143057',
+        'dark-primary-container': '#1B365D',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#7CD8B8',
+        'dark-on-secondary': '#00382A',
+        'dark-secondary-container': '#007459',
+        'dark-on-secondary-container': '#9AF6D5',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#5C2600',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1B1E',
+        'dark-surface-container': '#1E2022',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E2E6',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E3E2E6',
+        'dark-inverse-on-surface': '#2F3033',
+        'dark-inverse-primary': '#465F88',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Libre Franklin"', 'sans-serif'],
+        'headline': ['"Libre Franklin"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&amp;family=Source+Sans+3:wght@400;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Navigation Bar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4 min-w-0">
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">school</span>
+            </div>
+            <div class="hidden sm:block">
+              <div class="font-headline text-title-md text-light-primary leading-tight">Veritas University</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant">Student Enrollment Portal</div>
+            </div>
+          </div>
+          <div class="h-6 w-px bg-light-outline-variant hidden md:block"></div>
+          <div class="hidden md:flex items-center gap-2">
+            <label for="term-select" class="sr-only">Academic Term</label>
+            <select id="term-select" class="rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="2026-1" selected>1st Semester, AY 2026–2027</option>
+              <option value="2026-2">2nd Semester, AY 2026–2027 (Preview)</option>
+              <option value="2025-S">Midyear Term, AY 2025–2026</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="View notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-error text-light-on-error tabular-nums">
+              <span class="font-label text-label-sm">2</span>
+            </span>
+          </button>
+          <div class="flex items-center gap-3 pl-3 border-l border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwUEfKma67uTQW_b0nZc1NjpXWpGZYQ6mYYpYnYo99U6pyeqk3daFkrtS0zc2MDHy9_PODubNq_VOj33vVmo4rytihNmUdDjMkBPXmwc-8dzfnJowcbVR1IMnvmjK3liL7DD1I7EHSMwfYsWUR8wLOhrf4ButgqpX2aKY2PwA32MLVAChgrKH0u277IWQkNtaT0clqbqT61ETVRNKC1gtdnlCAeRpsR-H-b26jAHiOTO2FZYe7BWeOEQ" alt="Student portrait" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="c416eeef7feaf4f4===../../images/student_avatar.jpg">
+            <div class="hidden sm:block text-left">
+              <div class="flex items-center gap-2">
+                <span class="font-label text-label-lg text-light-on-surface">Camille Mendoza</span>
+                <span id="profile-id" class="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-light-surface-container-low text-light-primary tabular-nums">2026-04182</span>
+              </div>
+              <div id="profile-meta" class="font-body text-body-sm text-light-on-surface-variant">BS Computer Science • 1st Year (Incoming)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Subheader: Student Type Switcher & Horizontal Stepper (Step 5 Active) -->
+    <section class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col gap-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface">Certificate of Registration (COR)</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">Your official proof of enrollment with QR verification and registrar validation.</p>
+          </div>
+          <div class="inline-flex p-1 rounded border border-light-outline-variant bg-light-surface-container-low self-start md:self-auto" role="group" aria-label="Student type switcher">
+            <button id="btn-mode-freshman" type="button" class="px-3.5 py-1.5 rounded-sm font-label text-label-md bg-light-primary text-light-on-primary">1st-Time Freshman</button>
+            <button id="btn-mode-continuing" type="button" class="px-3.5 py-1.5 rounded-sm font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Continuing Student</button>
+          </div>
+        </div>
+        <nav aria-label="Enrollment steps" class="overflow-x-auto pb-1">
+          <ol id="stepper-nav" class="grid grid-cols-7 min-w-[780px] gap-2"></ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 flex flex-col gap-6">
+          <!-- Official COR Document Preview Card -->
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-6 shadow-sm">
+            <header class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-light-outline-variant">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified</span>
+                </div>
+                <div>
+                  <h2 class="font-headline text-headline-sm text-light-on-surface">VERITAS UNIVERSITY — OFFICE OF THE REGISTRAR</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Official Certificate of Registration • 1st Semester, AY 2026–2027 • OR #VU-2026-99412</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md border border-on-success-container">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+                OFFICIALLY ENROLLED
+              </span>
+            </header>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded bg-light-surface-container-low">
+              <div>
+                <div class="font-label text-label-sm text-light-on-surface-variant">Student Name</div>
+                <div class="font-title text-title-md text-light-on-surface">Mendoza, Camille R.</div>
+              </div>
+              <div>
+                <div class="font-label text-label-sm text-light-on-surface-variant">Student ID</div>
+                <div id="cor-student-id" class="font-mono text-mono-md text-light-primary tabular-nums">2026-04182</div>
+              </div>
+              <div>
+                <div class="font-label text-label-sm text-light-on-surface-variant">Program &amp; Year</div>
+                <div id="cor-program" class="font-title text-title-md text-light-on-surface">BSCS • 1st Year</div>
+              </div>
+              <div>
+                <div class="font-label text-label-sm text-light-on-surface-variant">Total Load</div>
+                <div id="cor-units" class="font-mono text-mono-md text-light-on-surface tabular-nums">21.0 Units</div>
+              </div>
+            </div>
+
+            <!-- Enrolled Subjects Summary Table -->
+            <div class="overflow-x-auto rounded border border-light-outline-variant">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-4 py-2.5 font-label text-label-md text-light-on-surface-variant">Code</th>
+                    <th scope="col" class="px-4 py-2.5 font-label text-label-md text-light-on-surface-variant">Course Title</th>
+                    <th scope="col" class="px-4 py-2.5 font-label text-label-md text-light-on-surface-variant">Schedule &amp; Room</th>
+                    <th scope="col" class="px-4 py-2.5 font-label text-label-md text-light-on-surface-variant text-right">Units</th>
+                  </tr>
+                </thead>
+                <tbody id="cor-tbody" class="divide-y divide-light-outline-variant"></tbody>
+              </table>
+            </div>
+
+            <!-- QR Verification & Actions -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-light-outline-variant">
+              <div class="flex items-center gap-4">
+                <div class="p-2 rounded bg-light-surface-container-lowest border border-light-outline-variant shrink-0" aria-label="Verified COR QR Code">
+                  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-light-primary">
+                    <rect x="2" y="2" width="7" height="7" stroke="currentColor" stroke-width="2"></rect>
+                    <rect x="4" y="4" width="3" height="3" fill="currentColor"></rect>
+                    <rect x="15" y="2" width="7" height="7" stroke="currentColor" stroke-width="2"></rect>
+                    <rect x="17" y="4" width="3" height="3" fill="currentColor"></rect>
+                    <rect x="2" y="15" width="7" height="7" stroke="currentColor" stroke-width="2"></rect>
+                    <rect x="4" y="17" width="3" height="3" fill="currentColor"></rect>
+                    <rect x="11" y="11" width="3" height="3" fill="currentColor"></rect>
+                    <rect x="15" y="15" width="3" height="3" fill="currentColor"></rect>
+                    <rect x="19" y="19" width="3" height="3" fill="currentColor"></rect>
+                    <rect x="15" y="19" width="2" height="3" fill="currentColor"></rect>
+                    <rect x="19" y="15" width="3" height="2" fill="currentColor"></rect>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-label text-label-lg text-light-on-surface">Digital Registrar Verification</div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Signed electronically by the University Registrar • Valid for campus entry &amp; ID claiming.</p>
+                </div>
+              </div>
+              <button type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span>Download Official COR (PDF)</span>
+              </button>
+            </div>
+          </article>
+
+          <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg">Back to Payment</span>
+            </button>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+              <span data-design-text-token="label-lg">Proceed to Student ID &amp; IT Setup</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (30%) -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-20 flex flex-col gap-5">
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Enrollment Status &amp; Summary</h2>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded bg-light-surface-container-low text-light-primary tabular-nums">5 / 7</span>
+            </header>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded bg-light-surface-container-low">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Enrolled Units</div>
+                <div id="sidebar-units" class="font-headline text-headline-md text-light-on-surface tabular-nums">21.0</div>
+              </div>
+              <div class="p-3 rounded bg-success-container">
+                <div class="font-label text-label-sm text-on-success-container">OR Status</div>
+                <div class="font-headline text-headline-sm text-on-success-container">Verified</div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <div class="font-label text-label-md text-light-on-surface-variant">Progress Breakdown</div>
+              <ul id="sidebar-step-list" class="flex flex-col gap-2"></ul>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let studentType = 'freshman';
+      const freshmanRows = [
+        { code: 'CS 101', title: 'Introduction to Computing', sched: 'MWF 8:00–9:00 AM • CCS-301', units: 3.0 },
+        { code: 'CS 102', title: 'Computer Programming 1 (Lab)', sched: 'TTh 9:00–11:30 AM • Lab-B2', units: 3.0 },
+        { code: 'MATH 101', title: 'Discrete Mathematics 1', sched: 'MWF 10:00–11:00 AM • SB-204', units: 3.0 },
+        { code: 'GE 101', title: 'Purposive Communication', sched: 'TTh 1:00–2:30 PM • HB-112', units: 3.0 },
+        { code: 'GE 102', title: 'Understanding the Self', sched: 'MWF 1:00–2:00 PM • HB-205', units: 3.0 },
+        { code: 'NSTP 1', title: 'Civic Welfare Training Service 1', sched: 'Sat 8:00–11:00 AM • Field-A', units: 3.0 },
+        { code: 'PE 101', title: 'Movement Competency Training', sched: 'TTh 3:00–4:30 PM • Gym-1', units: 3.0 }
+      ];
+      const continuingRows = [
+        { code: 'CS 301', title: 'Algorithms & Complexity', sched: 'MWF 9:00–10:00 AM • CCS-304', units: 3.0 },
+        { code: 'CS 302', title: 'Operating Systems', sched: 'TTh 10:30–12:00 PM • Lab-A1', units: 3.0 },
+        { code: 'CS 303', title: 'Software Engineering 1', sched: 'MWF 1:00–2:00 PM • CCS-202', units: 3.0 },
+        { code: 'CS 304', title: 'Database Management Systems', sched: 'TTh 1:30–3:00 PM • Lab-B1', units: 3.0 }
+      ];
+      const stepsMeta = {
+        freshman: [
+          { id: 1, short: 'Admissions', full: 'Admissions & Docs' },
+          { id: 2, short: 'Block Section', full: 'Block Section Schedule' },
+          { id: 3, short: 'Assessment', full: 'Assessment & Scholarship' },
+          { id: 4, short: 'Payment', full: 'Payment & Validation' },
+          { id: 5, short: 'Official COR', full: 'Certificate of Registration' },
+          { id: 6, short: 'ID & IT Setup', full: 'Student ID & IT Activation' },
+          { id: 7, short: 'Onboarding', full: 'Post-Enrollment Checklist' }
+        ],
+        continuing: [
+          { id: 1, short: 'Clearance', full: 'Clearance & Grades Check' },
+          { id: 2, short: 'Enlistment', full: 'Course Enlistment' },
+          { id: 3, short: 'Assessment', full: 'Assessment & Scholarship' },
+          { id: 4, short: 'Payment', full: 'Payment & Validation' },
+          { id: 5, short: 'Official COR', full: 'Certificate of Registration' },
+          { id: 6, short: 'ID & IT Setup', full: 'ID Validation & IT Access' },
+          { id: 7, short: 'Checklist', full: 'Post-Enrollment Checklist' }
+        ]
+      };
+
+      function renderStepper() {
+        const steps = stepsMeta[studentType];
+        const nav = document.getElementById('stepper-nav');
+        const side = document.getElementById('sidebar-step-list');
+        nav.innerHTML = '';
+        side.innerHTML = '';
+        steps.forEach((s) => {
+          const isCompleted = s.id < 5;
+          const isCurrent = s.id === 5;
+          const li = document.createElement('li');
+          li.innerHTML = `<div class="w-full p-2.5 rounded border text-left flex items-center gap-2 ${isCurrent ? 'border-light-primary bg-light-primary text-light-on-primary' : isCompleted ? 'border-light-outline-variant bg-success-container text-on-success-container' : 'border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant'}"><span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 font-label text-label-sm ${isCurrent ? 'bg-light-on-primary text-light-primary' : isCompleted ? 'bg-light-secondary text-light-on-secondary' : 'bg-light-surface-variant text-light-on-surface-variant'}">${isCompleted ? '✓' : s.id}</span><span class="font-label text-label-md truncate">${s.short}</span></div>`;
+          nav.appendChild(li);
+
+          const sli = document.createElement('li');
+          sli.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded ' + (isCurrent ? 'bg-light-surface-container-low border border-light-primary' : '');
+          const badge = isCompleted ? '<span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>' : isCurrent ? '<span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">In Progress</span>' : '<span class="px-2 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm">Locked</span>';
+          sli.innerHTML = `<span class="font-body text-body-md ${isCurrent ? 'font-semibold text-light-primary' : 'text-light-on-surface'} truncate">${s.id}. ${s.full}</span>${badge}`;
+          side.appendChild(sli);
+        });
+      }
+
+      function setStudentType(type) {
+        studentType = type;
+        const isF = type === 'freshman';
+        document.getElementById('btn-mode-freshman').className = isF ? 'px-3.5 py-1.5 rounded-sm font-label text-label-md bg-light-primary text-light-on-primary' : 'px-3.5 py-1.5 rounded-sm font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface';
+        document.getElementById('btn-mode-continuing').className = !isF ? 'px-3.5 py-1.5 rounded-sm font-label text-label-md bg-light-primary text-light-on-primary' : 'px-3.5 py-1.5 rounded-sm font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface';
+        document.getElementById('profile-id').textContent = isF ? '2026-04182' : '2024-01947';
+        document.getElementById('cor-student-id').textContent = isF ? '2026-04182' : '2024-01947';
+        document.getElementById('profile-meta').textContent = isF ? 'BS Computer Science • 1st Year (Incoming)' : 'BS Computer Science • 3rd Year (Continuing)';
+        document.getElementById('cor-program').textContent = isF ? 'BSCS • 1st Year' : 'BSCS • 3rd Year';
+        document.getElementById('cor-units').textContent = isF ? '21.0 Units' : '12.0 Units';
+        document.getElementById('sidebar-units').textContent = isF ? '21.0' : '12.0';
+
+        const rows = isF ? freshmanRows : continuingRows;
+        document.getElementById('cor-tbody').innerHTML = rows.map(r => `<tr><td class="px-4 py-2.5 font-mono text-mono-sm text-light-primary">${r.code}</td><td class="px-4 py-2.5 font-body text-body-md text-light-on-surface">${r.title}</td><td class="px-4 py-2.5 font-body text-body-sm text-light-on-surface-variant">${r.sched}</td><td class="px-4 py-2.5 font-body text-body-md text-right tabular-nums">${r.units.toFixed(1)}</td></tr>`).join('');
+        renderStepper();
+      }
+
+      document.getElementById('btn-mode-freshman').addEventListener('click', () => setStudentType('freshman'));
+      document.getElementById('btn-mode-continuing').addEventListener('click', () => setStudentType('continuing'));
+      setStudentType('freshman');
+    })();
+  </script>
+
+
+</body></html>

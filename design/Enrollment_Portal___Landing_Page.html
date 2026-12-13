@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veritas University — Student Enrollment Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6293d5fcefd0937e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#057A55',
+        'on-success': '#FFFFFF',
+        'success-container': '#DEF7EC',
+        'on-success-container': '#03543F',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'light-primary': '#002046',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B365D',
+        'light-on-primary-container': '#D6E3FF',
+        'light-secondary': '#006C53',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#95F1D0',
+        'light-on-secondary-container': '#00513E',
+        'light-tertiary': '#9B4500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCA',
+        'light-on-tertiary-container': '#532200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9FD',
+        'light-on-background': '#1A1B1E',
+        'light-surface': '#FAF9FD',
+        'light-surface-dim': '#DAD9DD',
+        'light-surface-bright': '#FAF9FD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F7',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-surface-container-highest': '#E3E2E6',
+        'light-on-surface': '#1A1B1E',
+        'light-surface-variant': '#E0E2EC',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2F3033',
+        'light-inverse-on-surface': '#F1F0F4',
+        'light-inverse-primary': '#AEC7F7',
+        'dark-primary': '#AEC7F7',
+        'dark-on-primary': '#143057',
+        'dark-primary-container': '#1B365D',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#7CD8B8',
+        'dark-on-secondary': '#00382A',
+        'dark-secondary-container': '#007459',
+        'dark-on-secondary-container': '#9AF6D5',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#5C2600',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1B1E',
+        'dark-surface-container': '#1E2022',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E2E6',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E3E2E6',
+        'dark-inverse-on-surface': '#2F3033',
+        'dark-inverse-primary': '#465F88',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Libre Franklin"', 'sans-serif'],
+        'headline': ['"Libre Franklin"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&amp;family=Source+Sans+3:wght@400;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Site Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">school</span>
+          </div>
+          <div>
+            <div class="font-headline text-title-md text-light-primary leading-tight">Veritas University</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant">Office of the Registrar &amp; Admissions</div>
+          </div>
+        </div>
+
+        <nav aria-label="Primary site navigation" class="hidden md:flex items-center gap-6">
+          <a href="#pathways" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Student Pathways</a>
+          <a href="#roadmap" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Enrollment Steps</a>
+          <a href="#dates" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Key Dates</a>
+          <a href="#support" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Help Desk</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-lg">
+            <span data-design-text-token="label-lg">Student Sign In</span>
+          </button>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+            <span data-design-text-token="label-lg">Start Enrollment</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-5">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-success-container text-on-success-container">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">event_available</span>
+              <span class="font-label text-label-md">1st Semester, AY 2026–2027 • Enrollment Open</span>
+            </div>
+
+            <h1 class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface text-balance">
+              Complete your college enrollment in one clear, guided portal.
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+              Whether you are a 1st-Time Incoming Freshman confirming your admission or a Continuing Student enlisting for the new term, manage clearances, schedules, scholarships, payment, and your official COR online.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+              <button type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+                <span>Enter Freshman Portal</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+                <span>Enter Continuing Portal</span>
+              </button>
+            </div>
+
+            <!-- Quick Status Lookup -->
+            <div class="pt-3 border-t border-light-outline-variant flex flex-wrap items-center gap-6">
+              <div>
+                <div class="font-headline text-headline-sm text-light-primary tabular-nums">Aug 3 – 14, 2026</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant">Regular Enlistment Window</div>
+              </div>
+              <div class="h-8 w-px bg-light-outline-variant hidden sm:block"></div>
+              <div>
+                <div class="font-headline text-headline-sm text-light-primary tabular-nums">Aug 24, 2026</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant">First Day of Classes</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col gap-3">
+            <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAebDWhwujtCCrEFNDs-AiIcTKoum9ozAPnBBLkdZ0xFwlLRHI-hChIuSsYiJ69t4A7dBAs3K3rjPLYsGv9fant4-ROIu9mfDWl3NwQ5LpE-jYyI3m_cgNvBeXYMEuqHOoJpdpcYca7CIKdoBlmXAGdSnba2PEHUI-fzkq_3jH3uNPRHADI5hrNj2uYl2CwJSR3GY09lZ-BRpOL_RcjBNvE5jZKsZhy1IYSDXn2fMFQIEp5gcyr" alt="Veritas University main campus library and courtyard" class="w-full h-72 sm:h-96 object-cover" data-stitch-original-src="b943bc53a991f8df===../../images/campus_hero.jpg">
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Processing</div>
+                <div class="font-title text-title-md text-light-on-surface">100% Online</div>
+              </div>
+              <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Scholarships</div>
+                <div class="font-title text-title-md text-light-on-surface">Auto-Deducted</div>
+              </div>
+              <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Official COR</div>
+                <div class="font-title text-title-md text-light-on-surface">QR-Verified PDF</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two Student Pathways -->
+      <section id="pathways" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="mb-8">
+          <h2 class="font-headline text-headline-lg text-light-on-surface">Choose Your Enrollment Pathway</h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant mt-1">
+            The portal adapts automatically to your student classification and academic standing.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <!-- Incoming Freshman Card -->
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col justify-between gap-5 h-full">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="w-11 h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person_add</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">New Students</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-light-on-surface">1st-Time Incoming Freshmen</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-1">
+                  For admitted first-year applicants holding a Notice of Admission for AY 2026–2027.
+                </p>
+              </div>
+              <ul class="flex flex-col gap-2.5 pt-2 border-t border-light-outline-variant">
+                <li class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check_circle</span>
+                  <span>Confirm Notice of Admission &amp; upload Form 138, PSA, Good Moral</span>
+                </li>
+                <li class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check_circle</span>
+                  <span>Review your pre-assigned Block Section schedule</span>
+                </li>
+                <li class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check_circle</span>
+                  <span>Capture Digital ID photo &amp; RSVP for Freshmen Orientation</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" class="w-full py-2.5 px-4 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg inline-flex items-center justify-center gap-2">
+              <span>Start Freshman Enrollment</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </article>
+
+          <!-- Continuing Student Card -->
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col justify-between gap-5 h-full">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="w-11 h-11 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">badge</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-md">Returning Students</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-light-on-surface">Continuing &amp; Upperclassmen</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-1">
+                  For current Veritas University students advancing to 2nd, 3rd, or 4th Year standing.
+                </p>
+              </div>
+              <ul class="flex flex-col gap-2.5 pt-2 border-t border-light-outline-variant">
+                <li class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check_circle</span>
+                  <span>Verify prior-term GPA standing &amp; Library/Lab/Accounting clearances</span>
+                </li>
+                <li class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check_circle</span>
+                  <span>Enlist courses with prerequisite checks &amp; live weekly timetable</span>
+                </li>
+                <li class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">check_circle</span>
+                  <span>Apply scholarships, pay online, and receive Digital ID validation</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" class="w-full py-2.5 px-4 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-lg inline-flex items-center justify-center gap-2">
+              <span>Start Continuing Enlistment</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7-Step Enrollment Roadmap -->
+      <section id="roadmap" class="bg-light-surface-container-low border-y border-light-outline-variant py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-8">
+            <h2 class="font-headline text-headline-lg text-light-on-surface">How the 7-Step Enrollment Flow Works</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant mt-1">Track your progress from initial clearance to your first day on campus.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-2">
+              <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">fact_check</span>
+              <h3 class="font-title text-title-md text-light-on-surface">1. Admissions &amp; Clearance</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Upload admission documents or confirm cleared campus holds.</p>
+            </div>
+            <div class="p-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-2">
+              <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">calendar_month</span>
+              <h3 class="font-title text-title-md text-light-on-surface">2. Advising &amp; Enlistment</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">View your freshman block or build a conflict-free weekly timetable.</p>
+            </div>
+            <div class="p-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-2">
+              <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">calculate</span>
+              <h3 class="font-title text-title-md text-light-on-surface">3. Assessment &amp; Grants</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Review itemized tuition fees and apply UniFAST, CHED, or DOST grants.</p>
+            </div>
+            <div class="p-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-2">
+              <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">payments</span>
+              <h3 class="font-title text-title-md text-light-on-surface">4. Payment &amp; Validation</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Choose full or installment payment and verify your Official Receipt.</p>
+            </div>
+            <div class="p-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-2">
+              <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">verified</span>
+              <h3 class="font-title text-title-md text-light-on-surface">5. Official COR</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Download your QR-verified Certificate of Registration PDF.</p>
+            </div>
+            <div class="p-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-2">
+              <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">badge</span>
+              <h3 class="font-title text-title-md text-light-on-surface">6. Student ID &amp; IT Access</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Preview your Digital ID and activate Email, LMS, and Campus Wi-Fi.</p>
+            </div>
+            <div class="p-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-2 sm:col-span-2">
+              <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">checklist</span>
+              <h3 class="font-title text-title-md text-light-on-surface">7. Post-Enrollment Onboarding</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">RSVP for Freshmen Orientation, schedule Uniform/Lab Kit pickup, and view your First Day of Classes reminder.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Key Dates & Help Desk -->
+      <section id="dates" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+          <div class="p-5 border-b border-light-outline-variant">
+            <h2 class="font-headline text-headline-sm text-light-on-surface">Important Dates — 1st Semester, AY 2026–2027</h2>
+          </div>
+          <div class="divide-y divide-light-outline-variant">
+            <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+              <span class="font-title text-title-md text-light-on-surface">Freshmen Document Submission &amp; Advising</span>
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">Aug 3 – Aug 10, 2026</span>
+            </div>
+            <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+              <span class="font-title text-title-md text-light-on-surface">Continuing Student Course Enlistment</span>
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">Aug 5 – Aug 14, 2026</span>
+            </div>
+            <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+              <span class="font-title text-title-md text-light-on-surface">Freshmen Orientation &amp; Campus Tour</span>
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">Aug 20, 2026</span>
+            </div>
+            <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+              <span class="font-title text-title-md text-light-on-surface">First Day of Classes</span>
+              <span class="font-mono text-mono-sm text-on-success-container bg-success-container px-2.5 py-0.5 rounded-full tabular-nums shrink-0">Aug 24, 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <aside id="support" class="lg:col-span-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">support_agent</span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface">Admissions &amp; Registrar Help Desk</h2>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Need help with document verification, scholarship vouchers, or portal access? Our support team responds within 1 business day.
+          </p>
+          <div class="flex flex-col gap-2 p-4 rounded bg-light-surface-container-low">
+            <div class="flex items-center justify-between text-body-sm">
+              <span class="text-light-on-surface-variant">Registrar Hotline</span>
+              <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">(02) 8555-0192</span>
+            </div>
+            <div class="flex items-center justify-between text-body-sm">
+              <span class="text-light-on-surface-variant">Admissions Email</span>
+              <span class="font-mono text-mono-sm text-light-primary">admissions@veritas.edu.ph</span>
+            </div>
+            <div class="flex items-center justify-between text-body-sm">
+              <span class="text-light-on-surface-variant">Office Hours</span>
+              <span class="font-body text-body-sm text-light-on-surface">Mon–Fri, 8:00 AM – 5:00 PM</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Institutional Footer -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="font-body text-body-sm text-light-on-surface-variant">
+          © 2026 Veritas University • Office of the University Registrar
+        </div>
+        <div class="flex items-center gap-6 font-body text-body-sm text-light-on-surface-variant">
+          <a href="#privacy" class="hover:text-light-primary">Data Privacy Notice</a>
+          <a href="#calendar" class="hover:text-light-primary">Academic Calendar</a>
+          <a href="#handbook" class="hover:text-light-primary">Student Handbook</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

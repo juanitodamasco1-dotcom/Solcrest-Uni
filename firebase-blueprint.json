@@ -1,0 +1,337 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Authenticated Solcrest Public State University (SPSU) student account profile with academic program and public campus information.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150,
+          "description": "Verified student email address."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^[0-9+\\-\\s()]*$",
+          "description": "Student contact cellphone number (optional when email is provided)."
+        },
+        "firstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Student legal first/given name."
+        },
+        "middleName": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "Student middle name (optional, may be empty string)."
+        },
+        "lastName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Student legal last/family name."
+        },
+        "suffix": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Optional name suffix (e.g., Jr., Sr., III)."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Normalized student full name composed from separate name parts."
+        },
+        "studentIdNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9\\-]+$",
+          "description": "System-generated SPSU Student ID revealed after login."
+        },
+        "studentType": {
+          "type": "string",
+          "enum": ["freshman", "continuing"],
+          "description": "Enrollment classification."
+        },
+        "campus": {
+          "type": "string",
+          "enum": [
+            "Solcrest Main Campus",
+            "Bayshore Campus",
+            "Highland Campus",
+            "Eastview Campus"
+          ],
+          "description": "Assigned SPSU public campus."
+        },
+        "collegeCode": {
+          "type": "string",
+          "enum": [
+            "CICTE",
+            "CAAS",
+            "CBM",
+            "COED",
+            "CHAS",
+            "CCJE",
+            "CFNS",
+            "CALSS",
+            "GSO"
+          ],
+          "description": "Academic college code."
+        },
+        "program": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Enrolled degree program title."
+        },
+        "yearLevel": {
+          "type": "string",
+          "enum": [
+            "1st Year",
+            "2nd Year",
+            "3rd Year",
+            "4th Year",
+            "Graduate"
+          ],
+          "description": "Current academic year standing."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "phoneNumber",
+        "firstName",
+        "middleName",
+        "lastName",
+        "suffix",
+        "fullName",
+        "studentIdNumber",
+        "studentType",
+        "campus",
+        "collegeCode",
+        "program",
+        "yearLevel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentEnrollment": {
+      "title": "StudentEnrollment",
+      "description": "Per-term enrollment progress, course enlistment, scholarships, and payment status for a student.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "termId": {
+          "type": "string",
+          "enum": ["2026-1", "2026-2", "2025-S"],
+          "description": "Academic term identifier."
+        },
+        "studentType": {
+          "type": "string",
+          "enum": ["freshman", "continuing"],
+          "description": "Student track for this term."
+        },
+        "currentStep": {
+          "type": "integer",
+          "description": "Active enrollment step (1 to 7)."
+        },
+        "maxReachedStep": {
+          "type": "integer",
+          "description": "Highest unlocked step (1 to 7)."
+        },
+        "enlistedCourseCodes": {
+          "type": "array",
+          "description": "Bounded list of enlisted course codes (max 12)."
+        },
+        "selectedScholarships": {
+          "type": "array",
+          "description": "Bounded list of selected scholarship IDs (max 5)."
+        },
+        "paymentPlan": {
+          "type": "string",
+          "enum": ["full", "installment"],
+          "description": "Selected payment schedule."
+        },
+        "orVerified": {
+          "type": "boolean",
+          "description": "Official Receipt verification state."
+        },
+        "orReference": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Official Receipt reference string."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Payment channel used."
+        },
+        "orientationRsvp": {
+          "type": "boolean",
+          "description": "Orientation attendance confirmation."
+        },
+        "kitClaimScheduled": {
+          "type": "boolean",
+          "description": "Lab kit and uniform pickup confirmation."
+        },
+        "pickupSlot": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Scheduled claiming window."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of record creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": [
+        "uid",
+        "termId",
+        "studentType",
+        "currentStep",
+        "maxReachedStep",
+        "enlistedCourseCodes",
+        "selectedScholarships",
+        "paymentPlan",
+        "orVerified",
+        "orReference",
+        "paymentMethod",
+        "orientationRsvp",
+        "kitClaimScheduled",
+        "pickupSlot",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RegistrarTicket": {
+      "title": "RegistrarTicket",
+      "description": "Student-submitted inquiry to the SPSU Office of the University Registrar.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Submitting student Firebase Auth UID."
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Student display name."
+        },
+        "studentEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150,
+          "description": "Student email address."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Inquiry category."
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Ticket subject."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000,
+          "description": "Detailed student message."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved"],
+          "description": "Ticket lifecycle state."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "studentName",
+        "studentEmail",
+        "category",
+        "subject",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-managed administrator role document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/students/{uid}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Private student account profiles accessible only to the owning student or verified university admins."
+    },
+    "/students/{uid}/enrollments/{termId}": {
+      "schema": { "$ref": "#/entities/StudentEnrollment" },
+      "description": "Per-term student enrollment state gated by parent student profile existence."
+    },
+    "/registrarTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/RegistrarTicket" },
+      "description": "Registrar help desk inquiries owned by the submitting student and manageable by admins."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Immutable client-read-only registry of authorized admin UIDs."
+    }
+  }
+}
