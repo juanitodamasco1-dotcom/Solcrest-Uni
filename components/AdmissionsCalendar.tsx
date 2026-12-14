@@ -5,10 +5,12 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   Calendar as CalendarIcon,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Clock,
   FileText,
+  Info,
   MapPin,
   Plus,
   Trash2,
@@ -92,6 +94,8 @@ export function AdmissionsCalendar({
   const [selectedDate, setSelectedDate] = useState('2026-08-06');
   const [typeFilter, setTypeFilter] = useState<'all' | ScheduleEventType>('all');
   const [bookingSlotId, setBookingSlotId] = useState<string | null>(null);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [confirmedSlotIds, setConfirmedSlotIds] = useState<Record<string, boolean>>({});
 
   // Admin add-slot form state
   const [newType, setNewType] = useState<ScheduleEventType>('exam');
@@ -388,11 +392,42 @@ export function AdmissionsCalendar({
           </div>
 
           {mode === 'student' && (
-            <QuickGuideNotice
-              compact
-              title="How to use this calendar"
-              summary="Click any highlighted navy (Entrance Exam) or gold (Interview) day on the calendar to inspect times, rooms, and open seats. If you are on the published qualifiers list, click Select Exam Day or Select Interview Day to reserve or change your slot."
-            />
+            <div className="rounded-2xl border border-light-outline-variant bg-light-surface-container-low/70 overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setGuideOpen((prev) => !prev)}
+                aria-expanded={guideOpen}
+                className="w-full px-3.5 py-2 flex items-center justify-between gap-2 text-left hover:bg-light-surface-container-low transition-colors cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2 text-xs font-semibold text-light-primary">
+                  <Info className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>How to use this calendar</span>
+                </span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-light-on-surface-variant transition-transform duration-200 ${
+                    guideOpen ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+              <AnimatePresence initial={false}>
+                {guideOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <p className="px-3.5 pb-3 pt-0.5 text-xs text-light-on-surface-variant leading-relaxed">
+                      Click any highlighted navy (Entrance Exam) or gold (Interview) day on the calendar to inspect times, rooms, and open seats. Click{' '}
+                      <span className="font-semibold text-light-primary">Confirm Examination Date</span> or{' '}
+                      <span className="font-semibold text-light-primary">Confirm Interview Date</span> to reserve or confirm your slot.
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           )}
 
           <AnimatePresence mode="wait" initial={false}>
@@ -505,26 +540,49 @@ export function AdmissionsCalendar({
                         </span>
                       </span>
 
-                      {mode === 'student' && activeApplicant && (
-                        isStudentAssignedHere ? (
-                          <span className="inline-flex items-center gap-1 font-semibold text-on-success-container">
-                            <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>Your Assigned Date</span>
-                          </span>
-                        ) : canStudentSelectThisType && onStudentSelectSlot ? (
+                      {mode === 'student' && (
+                        activeApplicant ? (
+                          isStudentAssignedHere ? (
+                            <span className="inline-flex items-center gap-1 font-semibold text-on-success-container">
+                              <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>Your Assigned Date</span>
+                            </span>
+                          ) : canStudentSelectThisType && onStudentSelectSlot ? (
                             <button
                               type="button"
                               disabled={seatsLeft === 0 || bookingSlotId === slot.id}
                               onClick={() => void handleBookClick(slot.id)}
                               className="btn-spsu-sheen px-3 py-1.5 rounded-md bg-light-primary text-white hover:bg-light-primary-container disabled:opacity-50 font-label text-xs font-semibold whitespace-nowrap cursor-pointer"
                             >
-                            {bookingSlotId === slot.id
-                              ? 'Updating...'
-                              : isExam
-                                ? 'Select Exam Day'
-                                : 'Select Interview Day'}
+                              {bookingSlotId === slot.id
+                                ? 'Confirming...'
+                                : isExam
+                                  ? 'Confirm Examination Date'
+                                  : 'Confirm Interview Date'}
+                            </button>
+                          ) : null
+                        ) : confirmedSlotIds[slot.id] ? (
+                          <span className="inline-flex items-center gap-1 font-semibold text-on-success-container">
+                            <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>
+                              {isExam ? 'Examination Date Confirmed' : 'Interview Date Confirmed'}
+                            </span>
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={seatsLeft === 0}
+                            onClick={() =>
+                              setConfirmedSlotIds((prev) => ({
+                                ...prev,
+                                [slot.id]: true,
+                              }))
+                            }
+                            className="btn-spsu-sheen px-3 py-1.5 rounded-md bg-light-primary text-white hover:bg-light-primary-container disabled:opacity-50 font-label text-xs font-semibold whitespace-nowrap cursor-pointer"
+                          >
+                            {isExam ? 'Confirm Examination Date' : 'Confirm Interview Date'}
                           </button>
-                        ) : null
+                        )
                       )}
                     </div>
 

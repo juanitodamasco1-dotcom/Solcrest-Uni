@@ -276,9 +276,9 @@ function StudentProfileForm({
         </div>
 
         {/* Contact & Academic */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label className="block text-xs font-semibold text-light-on-surface mb-1">
+            <label className="block text-xs font-semibold text-light-on-surface mb-1.5">
               Cellphone Number
             </label>
             <input
@@ -286,17 +286,17 @@ function StudentProfileForm({
               placeholder="0917 123 4567"
               value={phoneNumber}
               onChange={(e) => setPhoneNumber(e.target.value)}
-              className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-sm focus:border-light-primary focus:outline-none"
+              className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2.5 text-sm leading-snug focus:border-light-primary focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-light-on-surface mb-1">
+            <label className="block text-xs font-semibold text-light-on-surface mb-1.5">
               Assigned Campus
             </label>
             <select
               value={campus}
               onChange={(e) => setCampus(e.target.value as SunnCampusName)}
-              className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-sm focus:border-light-primary focus:outline-none"
+              className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2.5 text-sm leading-snug focus:border-light-primary focus:outline-none"
             >
               {SUNN_CAMPUSES.map((c) => (
                 <option key={c.name} value={c.name}>
@@ -305,14 +305,14 @@ function StudentProfileForm({
               ))}
             </select>
           </div>
-          <div>
-            <label className="block text-xs font-semibold text-light-on-surface mb-1">
+          <div className="sm:col-span-2">
+            <label className="block text-xs font-semibold text-light-on-surface mb-1.5">
               College
             </label>
             <select
               value={collegeCode}
               onChange={(e) => handleCollegeChange(e.target.value as SunnCollegeCode)}
-              className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-sm focus:border-light-primary focus:outline-none"
+              className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2.5 text-sm leading-snug focus:border-light-primary focus:outline-none"
             >
               {SUNN_COLLEGES.map((col) => (
                 <option key={col.code} value={col.code}>
@@ -322,13 +322,13 @@ function StudentProfileForm({
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-light-on-surface mb-1">
+            <label className="block text-xs font-semibold text-light-on-surface mb-1.5">
               Year Level
             </label>
             <select
               value={yearLevel}
               onChange={(e) => setYearLevel(e.target.value as SunnYearLevel)}
-              className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-sm focus:border-light-primary focus:outline-none"
+              className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2.5 text-sm leading-snug focus:border-light-primary focus:outline-none"
             >
               {YEAR_LEVELS.map((y) => (
                 <option key={y} value={y}>
@@ -337,23 +337,22 @@ function StudentProfileForm({
               ))}
             </select>
           </div>
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-light-on-surface mb-1">
-            Degree Program
-          </label>
-          <select
-            value={program}
-            onChange={(e) => setProgram(e.target.value)}
-            className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-sm focus:border-light-primary focus:outline-none"
-          >
-            {selectedCollege.programs.map((prog) => (
-              <option key={prog} value={prog}>
-                {prog}
-              </option>
-            ))}
-          </select>
+          <div>
+            <label className="block text-xs font-semibold text-light-on-surface mb-1.5">
+              Degree Program
+            </label>
+            <select
+              value={program}
+              onChange={(e) => setProgram(e.target.value)}
+              className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2.5 text-sm leading-snug focus:border-light-primary focus:outline-none"
+            >
+              {selectedCollege.programs.map((prog) => (
+                <option key={prog} value={prog}>
+                  {prog}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         {errorMsg && (

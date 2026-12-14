@@ -283,8 +283,8 @@ export function PortalShell({ children, onNext, onPrev }: PortalShellProps) {
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
       {/* Top Navigation Bar */}
       <header className="no-print sticky top-0 z-30 bg-light-surface-container-lowest border-b-2 border-sunn-gold">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4 min-w-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
             <Link href="/" className="flex items-center gap-2.5 shrink-0">
               <SunnSeal className="w-9 h-9 shrink-0" />
               <div className="hidden sm:block">
@@ -297,9 +297,9 @@ export function PortalShell({ children, onNext, onPrev }: PortalShellProps) {
               </div>
             </Link>
 
-            <div className="h-6 w-px bg-light-outline-variant hidden md:block" />
+            <div className="h-6 w-px bg-light-outline-variant hidden md:block shrink-0" />
 
-            <div className="hidden md:flex items-center gap-2">
+            <div className="hidden md:flex items-center gap-2 min-w-0">
               <label htmlFor="term-select" className="sr-only">
                 Academic Term
               </label>
@@ -307,7 +307,7 @@ export function PortalShell({ children, onNext, onPrev }: PortalShellProps) {
                 id="term-select"
                 value={portal.academicTerm}
                 onChange={(e) => setAcademicTerm(e.target.value as AcademicTerm)}
-                className="rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-label text-[12px] font-semibold text-light-on-surface focus:border-light-primary focus:outline-none"
+                className="w-44 lg:w-auto max-w-[230px] truncate rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-label text-[12px] font-semibold text-light-on-surface focus:border-light-primary focus:outline-none"
               >
                 <option value="2026-1">1st Semester, AY 2026–2027</option>
                 <option value="2026-2">2nd Semester, AY 2026–2027 (Preview)</option>
@@ -316,7 +316,7 @@ export function PortalShell({ children, onNext, onPrev }: PortalShellProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               href="/"
               className="hidden lg:inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-light-on-surface-variant hover:text-light-primary font-label text-[12px] font-semibold whitespace-nowrap shrink-0"
