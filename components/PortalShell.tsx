@@ -297,9 +297,9 @@ export function PortalShell({ children, onNext, onPrev }: PortalShellProps) {
               </div>
             </Link>
 
-            <div className="h-6 w-px bg-light-outline-variant hidden md:block shrink-0" />
+            <div className="h-6 w-px bg-light-outline-variant hidden xl:block shrink-0" />
 
-            <div className="hidden md:flex items-center gap-2 min-w-0">
+            <div className="hidden xl:flex items-center gap-2 shrink-0">
               <label htmlFor="term-select" className="sr-only">
                 Academic Term
               </label>
@@ -307,7 +307,7 @@ export function PortalShell({ children, onNext, onPrev }: PortalShellProps) {
                 id="term-select"
                 value={portal.academicTerm}
                 onChange={(e) => setAcademicTerm(e.target.value as AcademicTerm)}
-                className="w-44 lg:w-auto max-w-[230px] truncate rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-label text-[12px] font-semibold text-light-on-surface focus:border-light-primary focus:outline-none"
+                className="h-9 w-[225px] whitespace-nowrap truncate rounded border border-light-outline-variant bg-light-surface-container-low px-3 font-label text-[12px] font-semibold text-light-on-surface focus:border-light-primary focus:outline-none"
               >
                 <option value="2026-1">1st Semester, AY 2026–2027</option>
                 <option value="2026-2">2nd Semester, AY 2026–2027 (Preview)</option>
@@ -413,7 +413,7 @@ export function PortalShell({ children, onNext, onPrev }: PortalShellProps) {
                       className="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0"
                       fallbackType="avatar"
                     />
-                    <div className="hidden sm:block text-left max-w-[240px]">
+                    <div className="hidden sm:block text-left max-w-[170px] xl:max-w-[230px]">
                       <div className="flex items-center gap-2">
                         <span className="font-label text-[14px] font-semibold text-light-on-surface truncate">
                           {studentProfile.fullName}
@@ -464,6 +464,23 @@ export function PortalShell({ children, onNext, onPrev }: PortalShellProps) {
           </div>
         </div>
       </header>
+
+      {/* Compact Term Selector for < xl viewports */}
+      <div className="no-print xl:hidden bg-light-surface-container-low border-b border-light-outline-variant px-4 sm:px-6 py-2 flex items-center justify-between gap-3">
+        <label htmlFor="term-select-mobile" className="font-label text-xs font-semibold text-light-on-surface-variant shrink-0">
+          Academic Term
+        </label>
+        <select
+          id="term-select-mobile"
+          value={portal.academicTerm}
+          onChange={(e) => setAcademicTerm(e.target.value as AcademicTerm)}
+          className="h-8 max-w-[240px] rounded border border-light-outline-variant bg-white px-2.5 font-label text-xs font-semibold text-light-on-surface focus:border-light-primary focus:outline-none"
+        >
+          <option value="2026-1">1st Semester, AY 2026–2027</option>
+          <option value="2026-2">2nd Semester, AY 2026–2027 (Preview)</option>
+          <option value="2025-S">Midyear Term, AY 2025–2026</option>
+        </select>
+      </div>
 
       {/* Admin-Published Eligibility Results Notification Bar */}
       <EligibilityNotificationBar compact />
