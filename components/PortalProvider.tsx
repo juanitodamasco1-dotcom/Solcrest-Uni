@@ -110,6 +110,18 @@ interface PortalContextValue {
     input: StudentRegistrationInput,
     authenticatedUser?: User | null,
   ) => Promise<StudentAccountProfile>;
+  updateStudentProfile: (patch: {
+    firstName?: string;
+    middleName?: string;
+    lastName?: string;
+    suffix?: string;
+    phoneNumber?: string;
+    campus?: SunnCampusName;
+    collegeCode?: SunnCollegeCode;
+    program?: string;
+    yearLevel?: SunnYearLevel;
+    photoDataUrl?: string | null;
+  }) => Promise<StudentAccountProfile | null>;
   signOutStudent: () => Promise<void>;
   landingCms: LandingCmsConfig;
   publishLandingCms: (next: LandingCmsConfig) => void;
@@ -954,6 +966,98 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     [showToast],
   );
 
+  const updateStudentProfile = useCallback(
+    async (patch: {
+      firstName?: string;
+      middleName?: string;
+      lastName?: string;
+      suffix?: string;
+      phoneNumber?: string;
+      campus?: SunnCampusName;
+      collegeCode?: SunnCollegeCode;
+      program?: string;
+      yearLevel?: SunnYearLevel;
+      photoDataUrl?: string | null;
+    }): Promise<StudentAccountProfile | null> => {
+      if (!studentProfile) return null;
+
+      if (patch.photoDataUrl !== undefined) {
+        setPortal((prev) => ({ ...prev, idPhotoUrl: patch.photoDataUrl ?? null }));
+      }
+
+      const token = contactTokenRef.current;
+      if (token) {
+        const res = await fetch('/api/student-auth/profile', {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            firstName: patch.firstName,
+            middleName: patch.middleName,
+            lastName: patch.lastName,
+            suffix: patch.suffix,
+            phoneNumber: patch.phoneNumber,
+            campus: patch.campus,
+            collegeCode: patch.collegeCode,
+            program: patch.program,
+            yearLevel: patch.yearLevel,
+          }),
+        });
+        const data = (await res.json()) as { profile?: StudentAccountProfile; error?: string };
+        if (!res.ok || !data.profile) {
+          throw new Error(data.error || 'Unable to update student profile.');
+        }
+        const merged: StudentAccountProfile = {
+          ...data.profile,
+          photoURL:
+            patch.photoDataUrl !== undefined
+              ? patch.photoDataUrl
+              : studentProfile.photoURL,
+          authProvider: studentProfile.authProvider,
+        };
+        setStudentProfile(merged);
+        showToast('Student profile customization saved.');
+        return merged;
+      }
+
+      const nextFirst = patch.firstName?.trim() || studentProfile.firstName;
+      const nextMiddle =
+        patch.middleName !== undefined ? patch.middleName.trim() : studentProfile.middleName;
+      const nextLast = patch.lastName?.trim() || studentProfile.lastName;
+      const nextSuffix =
+        patch.suffix !== undefined ? patch.suffix.trim() : studentProfile.suffix;
+      const nextProfile: StudentAccountProfile = {
+        ...studentProfile,
+        firstName: nextFirst,
+        middleName: nextMiddle,
+        lastName: nextLast,
+        suffix: nextSuffix,
+        fullName: composeFullName({
+          firstName: nextFirst,
+          middleName: nextMiddle,
+          lastName: nextLast,
+          suffix: nextSuffix,
+        }),
+        phoneNumber:
+          patch.phoneNumber !== undefined
+            ? patch.phoneNumber.trim()
+            : studentProfile.phoneNumber,
+        campus: patch.campus ?? studentProfile.campus,
+        collegeCode: patch.collegeCode ?? studentProfile.collegeCode,
+        program: patch.program ?? studentProfile.program,
+        yearLevel: patch.yearLevel ?? studentProfile.yearLevel,
+        photoURL:
+          patch.photoDataUrl !== undefined ? patch.photoDataUrl : studentProfile.photoURL,
+      };
+      setStudentProfile(nextProfile);
+      showToast('Student profile customization saved.');
+      return nextProfile;
+    },
+    [showToast, studentProfile],
+  );
+
   const signOutStudent = useCallback(async () => {
     contactTokenRef.current = null;
     setContactToken(null);
@@ -1409,6 +1513,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     signInStudentWithContact,
     signInStudentWithGoogle,
     registerStudentAccount,
+    updateStudentProfile,
     signOutStudent,
     landingCms,
     publishLandingCms,

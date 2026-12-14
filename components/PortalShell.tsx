@@ -13,6 +13,7 @@ import {
   LogIn,
   LogOut,
   RotateCcw,
+  UserCog,
   X,
 } from 'lucide-react';
 import {
@@ -31,6 +32,7 @@ import { NamePartsFields } from './NamePartsFields';
 import { usePortal } from './PortalProvider';
 import { QuickGuideNotice } from './QuickGuideNotice';
 import { SmartImage } from './SmartImage';
+import { StudentProfileModal } from './StudentProfileModal';
 import { SunnSeal } from './SunnSeal';
 
 interface PortalShellProps {
@@ -200,6 +202,7 @@ export function PortalShell({ children, onNext, onPrev }: PortalShellProps) {
   const [notifOpen, setNotifOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(2);
   const [ticketOpen, setTicketOpen] = useState(false);
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [ticketCategory, setTicketCategory] = useState('Registrar Inquiry');
   const [ticketName, setTicketName] = useState<NameParts>({
     firstName: '',
@@ -398,28 +401,45 @@ export function PortalShell({ children, onNext, onPrev }: PortalShellProps) {
             <div className="flex items-center gap-3 pl-3 border-l border-light-outline-variant">
               {studentProfile ? (
                 <>
-                  <SmartImage
-                    src={portal.idPhotoUrl || studentProfile.photoURL || STUDENT_AVATAR_IMAGE}
-                    alt={`${studentProfile.fullName} portrait`}
-                    className="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0"
-                    fallbackType="avatar"
-                  />
-                  <div className="hidden sm:block text-left max-w-[260px]">
-                    <div className="flex items-center gap-2">
-                      <span className="font-label text-[14px] font-semibold text-light-on-surface truncate">
-                        {studentProfile.fullName}
-                      </span>
-                      <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-light-surface-container-low text-light-primary tabular-nums shrink-0">
-                        {studentProfile.studentIdNumber}
-                      </span>
+                  <button
+                    type="button"
+                    onClick={() => setProfileModalOpen(true)}
+                    title="Customize student profile"
+                    className="flex items-center gap-2.5 text-left rounded-lg px-1.5 py-1 hover:bg-light-surface-container-low transition-colors cursor-pointer"
+                  >
+                    <SmartImage
+                      src={portal.idPhotoUrl || studentProfile.photoURL || STUDENT_AVATAR_IMAGE}
+                      alt={`${studentProfile.fullName} portrait`}
+                      className="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0"
+                      fallbackType="avatar"
+                    />
+                    <div className="hidden sm:block text-left max-w-[240px]">
+                      <div className="flex items-center gap-2">
+                        <span className="font-label text-[14px] font-semibold text-light-on-surface truncate">
+                          {studentProfile.fullName}
+                        </span>
+                        <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-light-surface-container-low text-light-primary tabular-nums shrink-0">
+                          {studentProfile.studentIdNumber}
+                        </span>
+                      </div>
+                      <div
+                        className="font-body text-[12px] text-light-on-surface-variant truncate"
+                        title={`${studentProfile.program} • ${getCollegeFullLabel(studentProfile.collegeCode)}`}
+                      >
+                        {studentProfile.program} • {getCollegeFullLabel(studentProfile.collegeCode)}
+                      </div>
                     </div>
-                    <div
-                      className="font-body text-[12px] text-light-on-surface-variant truncate"
-                      title={`${studentProfile.program} • ${getCollegeFullLabel(studentProfile.collegeCode)}`}
-                    >
-                      {studentProfile.program} • {getCollegeFullLabel(studentProfile.collegeCode)}
-                    </div>
-                  </div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setProfileModalOpen(true)}
+                    title="Customize profile"
+                    aria-label="Customize student profile"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-[12px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <UserCog className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span className="hidden xl:inline">Customize</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => void signOutStudent()}
@@ -883,6 +903,10 @@ export function PortalShell({ children, onNext, onPrev }: PortalShellProps) {
           </motion.div>
         )}
       </AnimatePresence>
+      <StudentProfileModal
+        open={profileModalOpen}
+        onClose={() => setProfileModalOpen(false)}
+      />
     </div>
   );
 }

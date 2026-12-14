@@ -579,6 +579,119 @@ export async function registerContactStudent(input: RegisterContactPayload): Pro
   };
 }
 
+export const DEMO_STUDENT_CREDENTIALS = {
+  email: 'student.demo@solcrest.edu.ph',
+  phoneNumber: '+639171234567',
+  password: 'SpsuStudent2026',
+  uid: 'stu_demo_spsu_2026',
+  studentIdNumber: 'SPSU-2026-88421',
+} as const;
+
+async function ensureDemoStudentExists(): Promise<void> {
+  const passwordSalt = crypto.randomBytes(16).toString('hex');
+  const passwordHash = hashPassword(DEMO_STUDENT_CREDENTIALS.password, passwordSalt);
+  const now = new Date().toISOString();
+
+  const admin = createAdminClient();
+  if (admin) {
+    const { data: existing } = await admin
+      .from('student_accounts')
+      .select('uid')
+      .eq('normalized_email', DEMO_STUDENT_CREDENTIALS.email)
+      .maybeSingle();
+
+    if (existing) return;
+
+    await admin.from('student_accounts').insert({
+      uid: DEMO_STUDENT_CREDENTIALS.uid,
+      student_id_number: DEMO_STUDENT_CREDENTIALS.studentIdNumber,
+      first_name: 'Juanito',
+      middle_name: 'Santos',
+      last_name: 'Dela Cruz',
+      suffix: '',
+      full_name: 'Juanito Santos Dela Cruz',
+      email: DEMO_STUDENT_CREDENTIALS.email,
+      normalized_email: DEMO_STUDENT_CREDENTIALS.email,
+      phone_number: DEMO_STUDENT_CREDENTIALS.phoneNumber,
+      normalized_phone: DEMO_STUDENT_CREDENTIALS.phoneNumber,
+      student_type: 'freshman',
+      campus: 'Solcrest Main Campus',
+      college_code: 'CICTE',
+      program: 'BS in Information Systems',
+      year_level: '1st Year',
+      password_salt: passwordSalt,
+      password_hash: passwordHash,
+    });
+
+    await admin.from('student_enrollments').upsert(
+      {
+        student_uid: DEMO_STUDENT_CREDENTIALS.uid,
+        term_id: '2026-1',
+        student_type: 'freshman',
+        current_step: 2,
+        max_reached_step: 3,
+        enlisted_course_codes: ['IS101', 'IS102', 'GE101'],
+        selected_scholarships: ['unifast'],
+        payment_plan: 'full',
+        or_verified: false,
+        or_reference: '',
+        payment_method: '',
+        orientation_rsvp: false,
+        kit_claim_scheduled: false,
+        pickup_slot: 'Aug 18, 2026 • 1:00 PM – 4:00 PM',
+      },
+      { onConflict: 'student_uid,term_id' },
+    );
+    return;
+  }
+
+  const store = loadStore();
+  if (store.students[DEMO_STUDENT_CREDENTIALS.uid]) return;
+
+  store.students[DEMO_STUDENT_CREDENTIALS.uid] = {
+    uid: DEMO_STUDENT_CREDENTIALS.uid,
+    firstName: 'Juanito',
+    middleName: 'Santos',
+    lastName: 'Dela Cruz',
+    suffix: '',
+    fullName: 'Juanito Santos Dela Cruz',
+    email: DEMO_STUDENT_CREDENTIALS.email,
+    normalizedEmail: DEMO_STUDENT_CREDENTIALS.email,
+    phoneNumber: DEMO_STUDENT_CREDENTIALS.phoneNumber,
+    normalizedPhone: DEMO_STUDENT_CREDENTIALS.phoneNumber,
+    studentIdNumber: DEMO_STUDENT_CREDENTIALS.studentIdNumber,
+    studentType: 'freshman',
+    campus: 'Solcrest Main Campus',
+    collegeCode: 'CICTE',
+    program: 'BS in Information Systems',
+    yearLevel: '1st Year',
+    passwordSalt,
+    passwordHash,
+    createdAt: now,
+    updatedAt: now,
+    enrollments: {
+      '2026-1': {
+        termId: '2026-1',
+        studentType: 'freshman',
+        currentStep: 2,
+        maxReachedStep: 3,
+        enlistedCourseCodes: ['IS101', 'IS102', 'GE101'],
+        selectedScholarships: ['unifast'],
+        paymentPlan: 'full',
+        orVerified: false,
+        orReference: '',
+        paymentMethod: '',
+        orientationRsvp: false,
+        kitClaimScheduled: false,
+        pickupSlot: 'Aug 18, 2026 • 1:00 PM – 4:00 PM',
+        updatedAt: now,
+      },
+    },
+    tickets: [],
+  };
+  persistStore(store);
+}
+
 export async function loginContactStudent(contactRaw: string, password: string): Promise<{
   token: string;
   profile: StudentAccountProfile;
@@ -594,6 +707,13 @@ export async function loginContactStudent(contactRaw: string, password: string):
 
   const isEmailLookup = contact.includes('@');
   const normalizedTarget = isEmailLookup ? normalizeEmail(contact) : normalizePhone(contact);
+
+  if (
+    normalizedTarget === DEMO_STUDENT_CREDENTIALS.email ||
+    normalizedTarget === DEMO_STUDENT_CREDENTIALS.phoneNumber
+  ) {
+    await ensureDemoStudentExists();
+  }
 
   const admin = createAdminClient();
   if (admin) {
@@ -1033,4 +1153,148 @@ export async function syncOAuthStudentAccount(input: SyncOAuthStudentInput): Pro
       mapSupabaseTicketRow(t as Record<string, unknown>),
     ),
   };
+}
+
+export interface UpdateStudentProfilePayload {
+  firstName?: string;
+  middleName?: string;
+  lastName?: string;
+  suffix?: string;
+  phoneNumber?: string;
+  campus?: SunnCampusName;
+  collegeCode?: SunnCollegeCode;
+  program?: string;
+  yearLevel?: SunnYearLevel;
+}
+
+export async function updateContactStudentProfile(
+  uid: string,
+  payload: UpdateStudentProfilePayload,
+): Promise<StudentAccountProfile | null> {
+  const firstName = typeof payload.firstName === 'string' ? payload.firstName.trim().slice(0, 50) : '';
+  const middleName = typeof payload.middleName === 'string' ? payload.middleName.trim().slice(0, 50) : '';
+  const lastName = typeof payload.lastName === 'string' ? payload.lastName.trim().slice(0, 50) : '';
+  const suffix = typeof payload.suffix === 'string' ? payload.suffix.trim().slice(0, 16) : '';
+  const rawPhone = typeof payload.phoneNumber === 'string' ? payload.phoneNumber.trim() : '';
+
+  if (firstName && firstName.length < 1) {
+    throw new Error('First name cannot be empty.');
+  }
+  if (lastName && lastName.length < 1) {
+    throw new Error('Last name cannot be empty.');
+  }
+  if (rawPhone && !isValidPhone(rawPhone)) {
+    throw new Error('Please enter a valid cellphone number (e.g., 0917 123 4567).');
+  }
+
+  const admin = createAdminClient();
+  if (admin) {
+    const { data: existing } = await admin
+      .from('student_accounts')
+      .select('*')
+      .eq('uid', uid)
+      .maybeSingle();
+
+    if (!existing) return null;
+
+    const current = mapSupabaseAccountRow(existing as Record<string, unknown>);
+    const nextFirst = firstName || current.firstName || 'Student';
+    const nextMiddle = payload.middleName !== undefined ? middleName : (current.middleName || '');
+    const nextLast = lastName || current.lastName || 'User';
+    const nextSuffix = payload.suffix !== undefined ? suffix : (current.suffix || '');
+    const nextFullName = composeFullName({
+      firstName: nextFirst,
+      middleName: nextMiddle,
+      lastName: nextLast,
+      suffix: nextSuffix,
+    }).slice(0, 100);
+
+    const nextPhone =
+      payload.phoneNumber !== undefined
+        ? rawPhone
+          ? normalizePhone(rawPhone)
+          : ''
+        : current.phoneNumber;
+    const nextCampus =
+      payload.campus && ALLOWED_CAMPUSES.has(payload.campus) ? payload.campus : current.campus;
+    const nextCollege =
+      payload.collegeCode && ALLOWED_COLLEGES.has(payload.collegeCode)
+        ? payload.collegeCode
+        : current.collegeCode;
+    const nextYear =
+      payload.yearLevel && ALLOWED_YEAR_LEVELS.has(payload.yearLevel)
+        ? payload.yearLevel
+        : current.yearLevel;
+    const nextProgram =
+      typeof payload.program === 'string' && payload.program.trim().length >= 3
+        ? payload.program.trim().slice(0, 120)
+        : current.program;
+
+    const { data: updatedRow, error } = await admin
+      .from('student_accounts')
+      .update({
+        first_name: nextFirst,
+        middle_name: nextMiddle,
+        last_name: nextLast,
+        suffix: nextSuffix,
+        full_name: nextFullName,
+        phone_number: nextPhone,
+        normalized_phone: nextPhone,
+        campus: nextCampus,
+        college_code: nextCollege,
+        program: nextProgram,
+        year_level: nextYear,
+      })
+      .eq('uid', uid)
+      .select('*')
+      .single();
+
+    if (error) {
+      throw new Error(`Unable to update student profile: ${error.message}`);
+    }
+
+    return toPublicProfile(mapSupabaseAccountRow(updatedRow as Record<string, unknown>));
+  }
+
+  const store = loadStore();
+  const record = store.students[uid];
+  if (!record) return null;
+
+  const nextFirst = firstName || record.firstName || 'Student';
+  const nextMiddle = payload.middleName !== undefined ? middleName : (record.middleName || '');
+  const nextLast = lastName || record.lastName || 'User';
+  const nextSuffix = payload.suffix !== undefined ? suffix : (record.suffix || '');
+
+  record.firstName = nextFirst;
+  record.middleName = nextMiddle;
+  record.lastName = nextLast;
+  record.suffix = nextSuffix;
+  record.fullName = composeFullName({
+    firstName: nextFirst,
+    middleName: nextMiddle,
+    lastName: nextLast,
+    suffix: nextSuffix,
+  }).slice(0, 100);
+
+  if (payload.phoneNumber !== undefined) {
+    const normalized = rawPhone ? normalizePhone(rawPhone) : '';
+    record.phoneNumber = normalized;
+    record.normalizedPhone = normalized;
+  }
+  if (payload.campus && ALLOWED_CAMPUSES.has(payload.campus)) {
+    record.campus = payload.campus;
+  }
+  if (payload.collegeCode && ALLOWED_COLLEGES.has(payload.collegeCode)) {
+    record.collegeCode = payload.collegeCode;
+  }
+  if (payload.yearLevel && ALLOWED_YEAR_LEVELS.has(payload.yearLevel)) {
+    record.yearLevel = payload.yearLevel;
+  }
+  if (typeof payload.program === 'string' && payload.program.trim().length >= 3) {
+    record.program = payload.program.trim().slice(0, 120);
+  }
+  record.updatedAt = new Date().toISOString();
+  persistStore(store);
+
+  return toPublicProfile(record);
 }

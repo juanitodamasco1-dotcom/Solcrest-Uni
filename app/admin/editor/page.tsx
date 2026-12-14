@@ -13,12 +13,15 @@ import {
   LayoutList,
   LogOut,
   Megaphone,
+  Monitor,
   Pencil,
   Plus,
   RotateCcw,
+  Smartphone,
   Trash2,
   UploadCloud,
   User,
+  X,
 } from 'lucide-react';
 import { AdminAdmissionsManager } from '@/components/AdminAdmissionsManager';
 import { InstitutionalLoader } from '@/components/InstitutionalLoader';
@@ -45,6 +48,8 @@ export default function AdminEditorPage() {
   const [draftOverride, setDraftOverride] = useState<LandingCmsConfig | null>(null);
   const [dirty, setDirty] = useState(false);
   const [justPublished, setJustPublished] = useState(false);
+  const [sitePreviewOpen, setSitePreviewOpen] = useState(false);
+  const [previewViewport, setPreviewViewport] = useState<'desktop' | 'mobile'>('desktop');
 
   const draft = draftOverride ?? landingCms;
   const publishedQualifiersCount = admissionsSchedule.applicants.filter(
@@ -186,11 +191,20 @@ export default function AdminEditorPage() {
               </span>
             )}
 
+            <button
+              type="button"
+              onClick={() => setSitePreviewOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Preview Website</span>
+            </button>
+
             <Link
               href="/"
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-[13px] font-semibold whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-[13px] font-semibold whitespace-nowrap shrink-0"
             >
-              <span>View Live Site</span>
+              <span className="hidden md:inline">View Live Site</span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
 
@@ -703,6 +717,79 @@ export default function AdminEditorPage() {
         </div>
         )}
       </main>
+
+      {sitePreviewOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex flex-col p-3 sm:p-5"
+          onClick={() => setSitePreviewOpen(false)}
+        >
+          <div
+            className="w-full h-full max-w-7xl mx-auto rounded-2xl border border-light-outline-variant bg-white shadow-2xl flex flex-col overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-4 py-3 border-b border-light-outline-variant bg-light-surface-container-lowest">
+              <div className="flex items-center gap-3">
+                <Globe className="w-4 h-4 text-light-primary" aria-hidden="true" />
+                <span className="font-headline text-sm font-bold text-light-primary">
+                  Live Website Preview (Admin Session Active)
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="inline-flex rounded-lg border border-light-outline-variant p-0.5 bg-light-surface-container-low">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewViewport('desktop')}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
+                      previewViewport === 'desktop'
+                        ? 'bg-light-primary text-white'
+                        : 'text-light-on-surface-variant'
+                    }`}
+                  >
+                    <Monitor className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Desktop</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewViewport('mobile')}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold cursor-pointer ${
+                      previewViewport === 'mobile'
+                        ? 'bg-light-primary text-white'
+                        : 'text-light-on-surface-variant'
+                    }`}
+                  >
+                    <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Mobile</span>
+                  </button>
+                </div>
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-light-outline-variant text-xs font-semibold text-light-primary hover:bg-light-surface-container-low"
+                >
+                  <span>Open Full Page</span>
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setSitePreviewOpen(false)}
+                  aria-label="Close live preview"
+                  className="p-1.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+            <div className="flex-1 bg-light-surface-container flex items-center justify-center p-2 sm:p-4 overflow-hidden">
+              <iframe
+                src="/"
+                title="Solcrest Public State University Live Website Preview"
+                className={`h-full bg-white rounded-xl border border-light-outline-variant shadow-sm transition-all ${
+                  previewViewport === 'mobile' ? 'w-[390px] max-w-full' : 'w-full'
+                }`}
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

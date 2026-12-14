@@ -29,6 +29,7 @@ import {
   ShieldCheck,
   Sparkles,
   UserCheck,
+  UserCog,
   UserPlus,
   Users,
   X,
@@ -38,6 +39,7 @@ import { InstitutionalLoader } from '@/components/InstitutionalLoader';
 import { NamePartsFields } from '@/components/NamePartsFields';
 import { usePortal } from '@/components/PortalProvider';
 import { SmartImage } from '@/components/SmartImage';
+import { StudentProfileModal } from '@/components/StudentProfileModal';
 import { SunnSeal } from '@/components/SunnSeal';
 import { useLockBodyScroll } from '@/hooks/use-lock-body-scroll';
 import {
@@ -46,6 +48,7 @@ import {
   CAMPUS_STUDENTS_IMAGE,
   NameParts,
   SPSU_GALLERY_PHOTOS,
+  STUDENT_AVATAR_IMAGE,
   STUDENTS_COURTYARD_IMAGE,
   STUDENTS_LIBRARY_IMAGE,
   SUNN_CAMPUSES,
@@ -168,6 +171,7 @@ export function LandingPageClient() {
     setStudentType,
     goToStep,
     adminAuth,
+    portal,
     studentProfile,
     signOutStudent,
     submitTicket,
@@ -187,6 +191,8 @@ export function LandingPageClient() {
   const [galleryFilter, setGalleryFilter] = useState<'All' | 'Campus Views' | 'Student Life'>('All');
   const [lightboxPhoto, setLightboxPhoto] = useState<SpsuGalleryPhoto | null>(null);
   const [heroPaused, setHeroPaused] = useState(false);
+
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
 
   const anyModalOpen = Boolean(selectedCollege || selectedNews || activeModal || lightboxPhoto);
   useLockBodyScroll(anyModalOpen);
@@ -371,14 +377,29 @@ export function LandingPageClient() {
             </a>
           </nav>
 
-          <div className="hidden md:flex items-center gap-2.5 shrink-0">
+          <div className="hidden md:flex items-center gap-2 shrink-0">
             {studentProfile ? (
               <>
+                <button
+                  type="button"
+                  onClick={() => setProfileModalOpen(true)}
+                  title="Customize student profile"
+                  className="btn-spsu-outline px-2.5 py-1.5 text-sm font-semibold text-light-primary border border-light-outline-variant rounded-lg hover:bg-light-surface-container-low inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <SmartImage
+                    src={portal.idPhotoUrl || studentProfile.photoURL || STUDENT_AVATAR_IMAGE}
+                    alt={studentProfile.fullName}
+                    className="w-6 h-6 rounded-full object-cover border border-sunn-gold shrink-0"
+                    fallbackType="avatar"
+                  />
+                  <span>{studentProfile.fullName.split(' ')[0]}</span>
+                  <UserCog className="w-3.5 h-3.5 text-light-on-surface-variant" aria-hidden="true" />
+                </button>
                 <Link
                   href="/portal"
                   className="btn-spsu-sheen px-3.5 py-2 text-sm font-semibold bg-light-primary text-white rounded-lg hover:bg-light-primary-container inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
                 >
-                  <span>{studentProfile.fullName.split(' ')[0]} · Portal</span>
+                  <span>My Portal</span>
                   <ArrowRight className="w-4 h-4 btn-arrow-right" aria-hidden="true" />
                 </Link>
                 <button
@@ -457,12 +478,23 @@ export function LandingPageClient() {
               <div className="flex gap-2 pt-2 border-t border-light-outline-variant">
                 {studentProfile ? (
                   <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setProfileModalOpen(true);
+                      }}
+                      className="px-3 py-2.5 text-sm font-semibold text-light-primary border border-light-outline-variant rounded-lg inline-flex items-center gap-1.5"
+                    >
+                      <UserCog className="w-4 h-4" aria-hidden="true" />
+                      <span>Profile</span>
+                    </button>
                     <Link
                       href="/portal"
                       onClick={() => setMobileMenuOpen(false)}
                       className="flex-1 py-2.5 text-center text-sm font-semibold bg-light-primary text-white rounded-lg"
                     >
-                      {studentProfile.fullName.split(' ')[0]} · Portal
+                      My Portal
                     </Link>
                     <button
                       type="button"
@@ -1521,9 +1553,15 @@ export function LandingPageClient() {
               </h4>
               <ul className="space-y-2.5 text-sm">
                 <li>
-                  <Link href="/student/login" className="hover:text-sunn-gold transition-colors">
-                    Student Sign In &amp; Create Account
-                  </Link>
+                  {studentProfile ? (
+                    <Link href="/portal" className="hover:text-sunn-gold transition-colors">
+                      Open My Student Portal
+                    </Link>
+                  ) : (
+                    <Link href="/student/login" className="hover:text-sunn-gold transition-colors">
+                      Student Sign In &amp; Create Account
+                    </Link>
+                  )}
                 </li>
                 <li>
                   <button
@@ -2136,6 +2174,10 @@ export function LandingPageClient() {
           );
         })()}
       </AnimatePresence>
+      <StudentProfileModal
+        open={profileModalOpen}
+        onClose={() => setProfileModalOpen(false)}
+      />
     </div>
   );
 }

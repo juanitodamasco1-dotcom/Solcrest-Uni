@@ -541,6 +541,29 @@ function StudentLoginContent() {
                       </p>
                     </div>
 
+                    <div className="rounded-lg border border-sunn-gold/60 bg-sunn-gold/10 p-3.5 space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-label text-[11px] font-bold uppercase tracking-wider text-light-primary">
+                          Temporary Student Demo Account
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setLoginContact('student.demo@solcrest.edu.ph');
+                            setLoginPassword('SpsuStudent2026');
+                            setErrorMsg(null);
+                          }}
+                          className="px-2.5 py-1 rounded bg-light-primary text-white text-[11px] font-semibold hover:bg-light-primary-container cursor-pointer"
+                        >
+                          Fill Demo Credentials
+                        </button>
+                      </div>
+                      <div className="text-xs text-light-on-surface font-mono space-y-0.5">
+                        <div>Email: student.demo@solcrest.edu.ph (or 09171234567)</div>
+                        <div>Password: SpsuStudent2026</div>
+                      </div>
+                    </div>
+
                     <div className="pt-2 border-t border-light-outline-variant/70 flex items-center justify-between text-xs">
                       <span className="text-light-on-surface-variant">Don&apos;t have a student account yet?</span>
                       <button
