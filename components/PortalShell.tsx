@@ -284,7 +284,7 @@ export function PortalShell({ children, onNext, onPrev }: PortalShellProps) {
       {/* Top Navigation Bar */}
       <header className="no-print sticky top-0 z-30 bg-light-surface-container-lowest border-b-2 border-sunn-gold">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 sm:gap-4">
-          <div className="flex items-center gap-3 min-w-0 flex-1">
+          <div className="flex items-center gap-3 min-w-0">
             <Link href="/" className="flex items-center gap-2.5 shrink-0">
               <SunnSeal className="w-9 h-9 shrink-0" />
               <div className="hidden sm:block">
@@ -296,24 +296,6 @@ export function PortalShell({ children, onNext, onPrev }: PortalShellProps) {
                 </div>
               </div>
             </Link>
-
-            <div className="h-6 w-px bg-light-outline-variant hidden xl:block shrink-0" />
-
-            <div className="hidden xl:flex items-center gap-2 shrink-0">
-              <label htmlFor="term-select" className="sr-only">
-                Academic Term
-              </label>
-              <select
-                id="term-select"
-                value={portal.academicTerm}
-                onChange={(e) => setAcademicTerm(e.target.value as AcademicTerm)}
-                className="h-9 w-[225px] whitespace-nowrap truncate rounded border border-light-outline-variant bg-light-surface-container-low px-3 font-label text-[12px] font-semibold text-light-on-surface focus:border-light-primary focus:outline-none"
-              >
-                <option value="2026-1">1st Semester, AY 2026–2027</option>
-                <option value="2026-2">2nd Semester, AY 2026–2027 (Preview)</option>
-                <option value="2025-S">Midyear Term, AY 2025–2026</option>
-              </select>
-            </div>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -465,21 +447,28 @@ export function PortalShell({ children, onNext, onPrev }: PortalShellProps) {
         </div>
       </header>
 
-      {/* Compact Term Selector for < xl viewports */}
-      <div className="no-print xl:hidden bg-light-surface-container-low border-b border-light-outline-variant px-4 sm:px-6 py-2 flex items-center justify-between gap-3">
-        <label htmlFor="term-select-mobile" className="font-label text-xs font-semibold text-light-on-surface-variant shrink-0">
-          Academic Term
-        </label>
-        <select
-          id="term-select-mobile"
-          value={portal.academicTerm}
-          onChange={(e) => setAcademicTerm(e.target.value as AcademicTerm)}
-          className="h-8 max-w-[240px] rounded border border-light-outline-variant bg-white px-2.5 font-label text-xs font-semibold text-light-on-surface focus:border-light-primary focus:outline-none"
-        >
-          <option value="2026-1">1st Semester, AY 2026–2027</option>
-          <option value="2026-2">2nd Semester, AY 2026–2027 (Preview)</option>
-          <option value="2025-S">Midyear Term, AY 2025–2026</option>
-        </select>
+      {/* Dedicated Academic Term Selector Bar */}
+      <div className="no-print bg-light-surface-container-low border-b border-light-outline-variant">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3">
+          <span className="font-label text-xs font-semibold text-light-on-surface-variant">
+            Active Academic Term
+          </span>
+          <div className="flex items-center gap-2">
+            <label htmlFor="term-select" className="sr-only">
+              Academic Term
+            </label>
+            <select
+              id="term-select"
+              value={portal.academicTerm}
+              onChange={(e) => setAcademicTerm(e.target.value as AcademicTerm)}
+              className="h-8 rounded border border-light-outline-variant bg-white px-3 font-label text-xs font-semibold text-light-on-surface focus:border-light-primary focus:outline-none"
+            >
+              <option value="2026-1">1st Semester, AY 2026–2027</option>
+              <option value="2026-2">2nd Semester, AY 2026–2027 (Preview)</option>
+              <option value="2025-S">Midyear Term, AY 2025–2026</option>
+            </select>
+          </div>
+        </div>
       </div>
 
       {/* Admin-Published Eligibility Results Notification Bar */}
